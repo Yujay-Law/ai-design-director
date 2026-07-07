@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_description": "Project type weight multipliers for the model recommendation scoring engine. Each project goal maps to capability weight multipliers that adjust the default weights in model_capabilities.json. Multipliers >1.0 increase importance; multipliers <1.0 decrease it. This makes the recommendation engine configurable rather than hardcoding business logic.",
+
+  "project_type_weights": {
+    "Marketing / Advertising": {
+      "_description": "Marketing assets need strong text, brand consistency, and visual impact. Photorealism matters less than clarity and message delivery.",
+      "weight_multipliers": {
+        "text_rendering": 2.0,
+        "typography_quality": 1.8,
+        "brand_consistency": 1.5,
+        "composition_complexity": 1.3,
+        "color_accuracy": 1.4,
+        "prompt_adherence": 1.5,
+        "style_range": 1.2,
+        "photorealism": 0.7,
+        "vector_output": 0.5,
+        "artistic_quality": 0.8,
+        "anatomical_accuracy": 0.6,
+        "speed": 0.9,
+        "cost_efficiency": 0.8
+      }
+    },
+    "Brand Identity / Logo": {
+      "_description": "Logo and brand work demands vector output, color precision, and consistent styling. Text quality is paramount for wordmarks.",
+      "weight_multipliers": {
+        "vector_output": 3.0,
+        "color_accuracy": 2.0,
+        "brand_consistency": 2.5,
+        "text_rendering": 2.0,
+        "typography_quality": 2.0,
+        "editing_capability": 1.3,
+        "resolution_quality": 1.5,
+        "prompt_adherence": 1.3,
+        "photorealism": 0.2,
+        "anatomical_accuracy": 0.2,
+        "composition_complexity": 0.6,
+        "artistic_quality": 0.7,
+        "style_range": 0.5
+      }
+    },
+    "Social Media Content": {
+      "_description": "Social content needs visual impact, shareability, and platform-native aesthetics. Fast iteration is valuable.",
+      "weight_multipliers": {
+        "artistic_quality": 1.4,
+        "style_range": 1.3,
+        "speed": 1.5,
+        "cost_efficiency": 1.4,
+        "text_rendering": 1.2,
+        "brand_consistency": 1.3,
+        "composition_complexity": 1.0,
+        "photorealism": 1.0,
+        "color_accuracy": 1.1,
+        "prompt_adherence": 1.0,
+        "vector_output": 0.4,
+        "editing_capability": 0.8
+      }
+    },
+    "Presentation / Pitch Deck": {
+      "_description": "Presentation images need clarity, professionalism, and the ability to communicate concepts quickly. Text integration is common.",
+      "weight_multipliers": {
+        "text_rendering": 1.8,
+        "typography_quality": 1.5,
+        "prompt_adherence": 1.6,
+        "color_accuracy": 1.4,
+        "brand_consistency": 1.6,
+        "composition_complexity": 0.9,
+        "resolution_quality": 1.2,
+        "photorealism": 0.8,
+        "speed": 1.3,
+        "vector_output": 0.5
+      }
+    },
+    "Editorial / Publication": {
+      "_description": "Editorial work demands artistic quality, strong composition, and publication-grade resolution.",
+      "weight_multipliers": {
+        "artistic_quality": 2.0,
+        "photorealism": 1.8,
+        "composition_complexity": 1.5,
+        "resolution_quality": 1.8,
+        "style_range": 1.3,
+        "color_accuracy": 1.2,
+        "anatomical_accuracy": 1.4,
+        "text_rendering": 0.6,
+        "typography_quality": 0.6,
+        "vector_output": 0.3,
+        "speed": 0.5,
+        "cost_efficiency": 0.5
+      }
+    },
+    "Product Visualization": {
+      "_description": "Product shots need photorealism, material accuracy, and color fidelity. Anatomical accuracy is irrelevant unless photographing products on people.",
+      "weight_multipliers": {
+        "photorealism": 2.5,
+        "color_accuracy": 2.0,
+        "prompt_adherence": 2.0,
+        "resolution_quality": 1.8,
+        "anatomical_accuracy": 1.2,
+        "editing_capability": 1.3,
+        "text_rendering": 0.6,
+        "typography_quality": 0.5,
+        "vector_output": 0.3,
+        "style_range": 0.6,
+        "artistic_quality": 0.8
+      }
+    },
+    "Concept Art / Creative Exploration": {
+      "_description": "Concept art prioritizes creativity, visual exploration, and artistic expression. Precision and text are secondary.",
+      "weight_multipliers": {
+        "artistic_quality": 2.5,
+        "style_range": 2.5,
+        "composition_complexity": 1.8,
+        "photorealism": 1.0,
+        "anatomical_accuracy": 1.2,
+        "text_rendering": 0.2,
+        "typography_quality": 0.2,
+        "vector_output": 0.2,
+        "brand_consistency": 0.5,
+        "color_accuracy": 0.8,
+        "prompt_adherence": 0.7,
+        "cost_efficiency": 0.5
+      }
+    },
+    "Educational / Instructional": {
+      "_description": "Educational content needs clarity, accuracy, and often text/diagrams. Photorealism is less important than clear communication.",
+      "weight_multipliers": {
+        "prompt_adherence": 2.0,
+        "text_rendering": 2.0,
+        "composition_complexity": 1.5,
+        "color_accuracy": 1.2,
+        "typography_quality": 1.3,
+        "artistic_quality": 0.8,
+        "photorealism": 0.7,
+        "style_range": 0.8,
+        "vector_output": 1.0,
+        "speed": 1.2,
+        "cost_efficiency": 1.2
+      }
+    },
+    "UI/UX Mockup": {
+      "_description": "UI mockups need clean rendering, text accuracy, and consistent design language. Vector output is valuable.",
+      "weight_multipliers": {
+        "text_rendering": 1.8,
+        "typography_quality": 1.5,
+        "prompt_adherence": 1.8,
+        "color_accuracy": 1.5,
+        "brand_consistency": 1.6,
+        "vector_output": 1.5,
+        "composition_complexity": 1.2,
+        "photorealism": 0.4,
+        "artistic_quality": 0.6,
+        "anatomical_accuracy": 0.3,
+        "style_range": 0.6
+      }
+    },
+    "Personal / Artistic Project": {
+      "_description": "Personal projects have no business constraints. Prioritize creative freedom and artistic quality.",
+      "weight_multipliers": {
+        "artistic_quality": 2.2,
+        "style_range": 2.0,
+        "photorealism": 1.3,
+        "composition_complexity": 1.2,
+        "text_rendering": 0.5,
+        "brand_consistency": 0.3,
+        "cost_efficiency": 1.2,
+        "speed": 1.0
+      }
+    }
+  }
+}

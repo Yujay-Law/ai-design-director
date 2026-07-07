@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_description": "Ban registry for prompt quality enforcement. Lists words, phrases, and patterns that degrade prompt effectiveness across image generation models. The prompt generation stage (Stage 4) must validate against this registry before presenting prompts. To add a new banned item: append to the relevant category array.",
+
+  "registry_version": "1.0",
+  "last_updated": "2026-07-07",
+
+  "categories": {
+    "banned_adjectives": {
+      "_description": "Vague, overused, or semantically empty adjectives that dilute prompt specificity. These words signal 'stock photo' and reduce model output quality.",
+      "words": [
+        "beautiful",
+        "stunning",
+        "amazing",
+        "incredible",
+        "breathtaking",
+        "gorgeous",
+        "magnificent",
+        "wonderful",
+        "fantastic",
+        "excellent",
+        "outstanding",
+        "remarkable",
+        "exceptional",
+        "extraordinary",
+        "marvelous",
+        "splendid",
+        "superb",
+        "fabulous",
+        "terrific",
+        "awesome",
+        "lovely",
+        "nice",
+        "good",
+        "great",
+        "pretty",
+        "cute"
+      ],
+      "replacement_strategy": "Replace with specific, observable descriptors. Instead of 'beautiful landscape', use 'landscape with dramatic golden-hour lighting, mist rising from a valley, and weathered rock formations'."
+    },
+
+    "banned_abstract_nouns": {
+      "_description": "Abstract nouns that cannot be visually rendered. Models struggle to translate these into pixels.",
+      "words": [
+        "essence",
+        "harmony",
+        "synergy",
+        "innovation",
+        "excellence",
+        "transformation",
+        "empowerment",
+        "revolution",
+        "disruption",
+        "sustainability",
+        "resilience",
+        "authenticity",
+        "integrity",
+        "wisdom",
+        "enlightenment",
+        "consciousness",
+        "transcendence",
+        "serendipity",
+        "epiphany",
+        "nirvana"
+      ],
+      "replacement_strategy": "Describe the visual representation of the concept. Instead of 'innovation', show 'a glowing lightbulb with circuit-pattern filaments against a dark background'."
+    },
+
+    "banned_cliche_phrases": {
+      "_description": "Overused phrases that produce generic, indistinguishable outputs across models.",
+      "phrases": [
+        "in the style of",
+        "highly detailed",
+        "intricate details",
+        "masterpiece",
+        "trending on ArtStation",
+        "award-winning",
+        "professional",
+        "high quality",
+        "ultra detailed",
+        "hyper realistic",
+        "8K resolution",
+        "sharp focus",
+        "cinematic lighting",
+        "volumetric lighting",
+        "global illumination",
+        "ray tracing",
+        "Unreal Engine",
+        "Octane render",
+        "4K",
+        "8K",
+        "HD",
+        "HDR",
+        "photo-realistic",
+        "photorealistic"
+      ],
+      "replacement_strategy": "Describe the specific qualities you want. Instead of 'cinematic lighting', specify 'side-lit by a single window, casting long shadows across a wooden floor'. Instead of 'highly detailed', describe the details: 'individual threads visible in the fabric, wood grain texture on the table, dust motes floating in the light beam'."
+    },
+
+    "banned_ending_patterns": {
+      "_description": "Prompt endings that signal the model to produce generic 'beautiful' outputs rather than following specific instructions.",
+      "patterns": [
+        "make it look beautiful",
+        "make it look amazing",
+        "make it pop",
+        "make it stand out",
+        "add some magic",
+        "give it a wow factor",
+        "just make it look good",
+        "do your thing",
+        "surprise me",
+        "whatever looks best",
+        "you know what looks good",
+        "be creative"
+      ],
+      "replacement_strategy": "End with a concrete quality requirement or compositional instruction. Instead of 'make it pop', say 'ensure the red logo element has maximum contrast against the dark background'. Instead of 'be creative', describe the creative direction: 'use an unexpected camera angle from below, looking up at the subject against a dramatic sky'."
+    },
+
+    "banned_pattern_sequences": {
+      "_description": "Structural patterns that produce weak prompts regardless of the specific words used.",
+      "patterns": [
+        {
+          "name": "adjective_chain",
+          "description": "Three or more consecutive adjectives without nouns or visual grounding.",
+          "example": "beautiful, amazing, stunning landscape",
+          "regex_hint": "three_or_more_adjectives_before_first_noun"
+        },
+        {
+          "name": "empty_comparison",
+          "description": "Comparing to something without describing the actual visual quality.",
+          "example": "better than anything you've ever seen",
+          "regex_hint": "better_than|more_than.*ever|unlike_anything"
+        },
+        {
+          "name": "keyword_dump",
+          "description": "Comma-separated keyword lists without syntactic structure. Use natural language instead.",
+          "example": "sunset, mountains, lake, trees, reflection, beautiful, cinematic",
+          "regex_hint": "six_or_more_comma_separated_tokens_without_verbs"
+        },
+        {
+          "name": "lazy_negation",
+          "description": "Describing what NOT to do instead of what TO do. Negative instructions are unreliable.",
+          "example": "Not boring, not ugly, not like the last one",
+          "regex_hint": "starts_with_negation_or_contains_three_or_more_negations"
+        }
+      ]
+    }
+  },
+
+  "validation_rules": {
+    "_description": "Rules that run automatically during prompt validation (Stage 4 gate).",
+    "rules": [
+      {
+        "id": "R1",
+        "name": "no_banned_adjectives",
+        "severity": "warning",
+        "action": "Flag and suggest replacements. Do not block — some models handle these better than others."
+      },
+      {
+        "id": "R2",
+        "name": "no_abstract_nouns_without_visual_anchor",
+        "severity": "error",
+        "action": "Block if an abstract noun is the PRIMARY subject with no visual description. Allow if the noun is part of a concrete visual phrase."
+      },
+      {
+        "id": "R3",
+        "name": "no_cliche_phrases",
+        "severity": "warning",
+        "action": "Flag all cliché phrases. Suggest specific replacements for each."
+      },
+      {
+        "id": "R4",
+        "name": "no_banned_endings",
+        "severity": "error",
+        "action": "Block. These endings actively degrade model output."
+      },
+      {
+        "id": "R5",
+        "name": "no_pattern_violations",
+        "severity": "warning",
+        "action": "Flag pattern violations. Suggest restructured prompt."
+      }
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_description": "Capability matrix for image generation models. Each capability is rated 0-10 where 0=unsupported, 10=best-in-class. Used by the recommendation engine to score models against project requirements. To extend: add new capability keys and rate each model.",
+
+  "capabilities": {
+    "photorealism": {
+      "label": "Photorealism",
+      "description": "Ability to produce photo-realistic images indistinguishable from photographs",
+      "weight_default": 0.8
+    },
+    "text_rendering": {
+      "label": "Text Rendering",
+      "description": "Accuracy and quality of text within generated images",
+      "weight_default": 0.9
+    },
+    "typography_quality": {
+      "label": "Typography Quality",
+      "description": "Aesthetic quality of rendered text (kerning, styling, integration)",
+      "weight_default": 0.7
+    },
+    "artistic_quality": {
+      "label": "Artistic Quality",
+      "description": "Overall aesthetic appeal and creative interpretation",
+      "weight_default": 0.75
+    },
+    "prompt_adherence": {
+      "label": "Prompt Adherence",
+      "description": "How precisely the output matches the input prompt specifications",
+      "weight_default": 0.85
+    },
+    "style_range": {
+      "label": "Style Range",
+      "description": "Diversity of artistic styles the model can produce",
+      "weight_default": 0.6
+    },
+    "composition_complexity": {
+      "label": "Composition Complexity",
+      "description": "Ability to handle multi-element, multi-subject scenes",
+      "weight_default": 0.7
+    },
+    "color_accuracy": {
+      "label": "Color Accuracy",
+      "description": "Precision in reproducing specified colors and palettes",
+      "weight_default": 0.65
+    },
+    "vector_output": {
+      "label": "Vector Output",
+      "description": "Ability to produce or export vector graphics (SVG, EPS)",
+      "weight_default": 0.5
+    },
+    "editing_capability": {
+      "label": "Editing / Iteration",
+      "description": "Support for in-painting, out-painting, or iterative refinement",
+      "weight_default": 0.6
+    },
+    "brand_consistency": {
+      "label": "Brand Consistency",
+      "description": "Ability to maintain consistent styling across multiple generations",
+      "weight_default": 0.8
+    },
+    "anatomical_accuracy": {
+      "label": "Anatomical Accuracy",
+      "description": "Accuracy of human anatomy, hands, faces, and proportions",
+      "weight_default": 0.75
+    },
+    "resolution_quality": {
+      "label": "Resolution & Detail",
+      "description": "Maximum output resolution and fine detail retention",
+      "weight_default": 0.6
+    },
+    "speed": {
+      "label": "Generation Speed",
+      "description": "Speed of image generation from prompt submission to output",
+      "weight_default": 0.4
+    },
+    "cost_efficiency": {
+      "label": "Cost Efficiency",
+      "description": "Cost per generation relative to quality output",
+      "weight_default": 0.5
+    }
+  },
+
+  "model_ratings": {
+    "chatgpt-images": {
+      "photorealism": 8,
+      "text_rendering": 9,
+      "typography_quality": 8,
+      "artistic_quality": 7,
+      "prompt_adherence": 9,
+      "style_range": 8,
+      "composition_complexity": 9,
+      "color_accuracy": 8,
+      "vector_output": 0,
+      "editing_capability": 9,
+      "brand_consistency": 8,
+      "anatomical_accuracy": 7,
+      "resolution_quality": 7,
+      "speed": 7,
+      "cost_efficiency": 7
+    },
+    "ideogram": {
+      "photorealism": 6,
+      "text_rendering": 10,
+      "typography_quality": 10,
+      "artistic_quality": 7,
+      "prompt_adherence": 7,
+      "style_range": 6,
+      "composition_complexity": 6,
+      "color_accuracy": 7,
+      "vector_output": 0,
+      "editing_capability": 5,
+      "brand_consistency": 7,
+      "anatomical_accuracy": 6,
+      "resolution_quality": 7,
+      "speed": 7,
+      "cost_efficiency": 6
+    },
+    "recraft": {
+      "photorealism": 5,
+      "text_rendering": 7,
+      "typography_quality": 7,
+      "artistic_quality": 6,
+      "prompt_adherence": 8,
+      "style_range": 7,
+      "composition_complexity": 6,
+      "color_accuracy": 9,
+      "vector_output": 10,
+      "editing_capability": 8,
+      "brand_consistency": 9,
+      "anatomical_accuracy": 5,
+      "resolution_quality": 9,
+      "speed": 6,
+      "cost_efficiency": 6
+    },
+    "midjourney": {
+      "photorealism": 9,
+      "text_rendering": 3,
+      "typography_quality": 2,
+      "artistic_quality": 10,
+      "prompt_adherence": 6,
+      "style_range": 9,
+      "composition_complexity": 8,
+      "color_accuracy": 8,
+      "vector_output": 0,
+      "editing_capability": 7,
+      "brand_consistency": 6,
+      "anatomical_accuracy": 8,
+      "resolution_quality": 8,
+      "speed": 5,
+      "cost_efficiency": 6
+    },
+    "flux": {
+      "photorealism": 9,
+      "text_rendering": 7,
+      "typography_quality": 6,
+      "artistic_quality": 8,
+      "prompt_adherence": 9,
+      "style_range": 8,
+      "composition_complexity": 8,
+      "color_accuracy": 8,
+      "vector_output": 0,
+      "editing_capability": 6,
+      "brand_consistency": 7,
+      "anatomical_accuracy": 9,
+      "resolution_quality": 8,
+      "speed": 6,
+      "cost_efficiency": 7
+    },
+    "google-imagen": {
+      "photorealism": 10,
+      "text_rendering": 8,
+      "typography_quality": 7,
+      "artistic_quality": 7,
+      "prompt_adherence": 9,
+      "style_range": 7,
+      "composition_complexity": 8,
+      "color_accuracy": 8,
+      "vector_output": 0,
+      "editing_capability": 5,
+      "brand_consistency": 7,
+      "anatomical_accuracy": 9,
+      "resolution_quality": 8,
+      "speed": 6,
+      "cost_efficiency": 5
+    },
+    "dalle": {
+      "photorealism": 7,
+      "text_rendering": 6,
+      "typography_quality": 5,
+      "artistic_quality": 6,
+      "prompt_adherence": 7,
+      "style_range": 7,
+      "composition_complexity": 7,
+      "color_accuracy": 7,
+      "vector_output": 0,
+      "editing_capability": 6,
+      "brand_consistency": 6,
+      "anatomical_accuracy": 6,
+      "resolution_quality": 5,
+      "speed": 8,
+      "cost_efficiency": 7
+    }
+  }
+}

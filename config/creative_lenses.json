@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_description": "Creative lenses for prompt diversification. When generating multiple prompt variants for the same subject, rotate through lenses to produce structurally different prompts, not just synonym-swapped ones. Each lens defines a distinct creative approach, composition strategy, and vocabulary set. To add a new lens: append an entry to the 'lenses' array.",
+
+  "lenses": [
+    {
+      "id": "bold_graphic",
+      "name": "Bold Graphic",
+      "description": "Graphic design-forward approach emphasizing color fields, strong shapes, typography integration, and poster-like impact. Think: Swiss design, Bauhaus, modern editorial.",
+      "composition_strategy": "Flat planes of color, strong geometric framing, negative space used aggressively, text as a primary design element.",
+      "vocabulary": [
+        "bold", "graphic", "geometric", "flat color", "poster", "editorial",
+        "grid", "contrast", "silhouette", "minimal", "striking", "clean lines",
+        "color block", "typographic", "Swiss design", "sans-serif"
+      ],
+      "works_best_with": ["ideogram", "recraft", "chatgpt-images"],
+      "avoid_with": ["midjourney"],
+      "avoid_reason": "Midjourney's text rendering is poor; graphic design that relies on typography will fail.",
+      "aspect_ratio_preferences": ["1:1", "3:4", "2:3"],
+      "model_prompt_override": {
+        "ideogram": "Lead with typography: 'A bold graphic poster. The text [HEADLINE] in bold sans-serif. [VISUAL]. Flat color blocks: [PALETTE].'",
+        "midjourney": "Skip typography, focus on graphic shapes: 'Graphic composition, bold geometric shapes, [VISUAL], flat color fields [PALETTE], poster design aesthetic --no text'"
+      }
+    },
+    {
+      "id": "photographic",
+      "name": "Photographic",
+      "description": "Photorealistic approach treating the image as if captured by a camera. Emphasis on lighting, depth of field, lens choice, and real-world physics of light and materials.",
+      "composition_strategy": "Camera-aware composition: depth of field, lens distortion, natural framing, rule of thirds or golden ratio. Lighting is the primary storytelling tool.",
+      "vocabulary": [
+        "photograph", "35mm", "shallow depth of field", "natural light", "golden hour",
+        "soft focus", "bokeh", "wide angle", "telephoto", "aperture", "film grain",
+        "candid", "documentary", "editorial photography", "available light"
+      ],
+      "works_best_with": ["flux", "google-imagen", "midjourney", "chatgpt-images"],
+      "avoid_with": ["recraft"],
+      "avoid_reason": "Recraft is vector-focused and cannot produce convincing photorealism.",
+      "aspect_ratio_preferences": ["3:2", "16:9", "2:3", "4:3"],
+      "model_prompt_override": {
+        "flux": "Describe camera and lighting first: 'A photograph shot on [CAMERA], [LENS] at [APERTURE]. [LIGHTING] illuminates [SUBJECT]. [COMPOSITION]. [MOOD].'",
+        "midjourney": "Keyword-rich camera description: '[SUBJECT], [LIGHTING], [CAMERA] photography, [MOOD] atmosphere, photorealistic, --ar [RATIO] --style raw'"
+      }
+    },
+    {
+      "id": "minimal_clean",
+      "name": "Minimal Clean",
+      "description": "Reductive, restrained approach where every element earns its place. Emphasis on clarity, negative space, and singular focus. Think: Apple product photography, Japanese minimalism, architectural clarity.",
+      "composition_strategy": "Single focal point, generous negative space, limited color palette (2-4 colors), clean backgrounds, subject isolation, precise alignment.",
+      "vocabulary": [
+        "minimal", "clean", "negative space", "isolated", "simple", "single subject",
+        "centered", "monochrome", "restrained palette", "architectural", "precise",
+        "uncluttered", "essential", "pure", "zen", "Scandinavian"
+      ],
+      "works_best_with": ["flux", "chatgpt-images", "recraft", "google-imagen"],
+      "avoid_with": [],
+      "avoid_reason": "",
+      "aspect_ratio_preferences": ["1:1", "4:3", "3:4"],
+      "model_prompt_override": {}
+    },
+    {
+      "id": "illustrative",
+      "name": "Illustrative",
+      "description": "Hand-crafted, drawn, or painted approach. Emphasis on artistic medium, texture, and the visible hand of the creator. Think: editorial illustration, children's books, concept sketches.",
+      "composition_strategy": "Dynamic or storytelling composition, character-centric framing, background that supports rather than dominates, visible medium texture.",
+      "vocabulary": [
+        "illustration", "hand-drawn", "watercolor", "ink", "gouache", "digital painting",
+        "line art", "brush strokes", "textured", "storybook", "whimsical", "expressive",
+        "sketch", "mixed media", "artistic", "painterly"
+      ],
+      "works_best_with": ["midjourney", "chatgpt-images", "flux"],
+      "avoid_with": ["ideogram"],
+      "avoid_reason": "Ideogram's strength is graphic/typographic design, not artistic illustration.",
+      "aspect_ratio_preferences": ["2:3", "3:4", "1:1", "16:9"],
+      "model_prompt_override": {
+        "midjourney": "Artist and medium references: '[SUBJECT], [MEDIUM] illustration, in the style of [ARTIST REFERENCE], [COLOR] palette, [MOOD], --ar [RATIO] --s 250'"
+      }
+    },
+    {
+      "id": "conceptual",
+      "name": "Conceptual",
+      "description": "Idea-driven approach where the visual is a metaphor or symbol for an abstract concept. Emphasis on cleverness, surprise, and the viewer's 'aha' moment. Think: New Yorker covers, conceptual ad campaigns, surrealist photography.",
+      "composition_strategy": "Unexpected juxtaposition, surreal scale relationships, visual metaphor, symbolic objects in unusual contexts, negative space used to form a secondary image.",
+      "vocabulary": [
+        "conceptual", "surreal", "metaphor", "symbolic", "juxtaposition", "unexpected",
+        "dreamlike", "thought-provoking", "visual pun", "double meaning", "surprising",
+        "impossible", "allegory", "absurd", "magical realism"
+      ],
+      "works_best_with": ["midjourney", "chatgpt-images", "flux"],
+      "avoid_with": [],
+      "avoid_reason": "",
+      "aspect_ratio_preferences": ["1:1", "3:2", "4:3", "16:9"],
+      "model_prompt_override": {}
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial",
+      "description": "Publication-ready approach combining photography or illustration with layout consciousness. Emphasis on creating an image that works as a magazine cover, feature opener, or editorial spread. Think: Vogue, Wired, The Economist covers.",
+      "composition_strategy": "Leave room for headlines (top third or center), strong focal point, magazine-cover framing, human subject with direct gaze or profile, fashion-conscious styling.",
+      "vocabulary": [
+        "editorial", "magazine cover", "fashion", "portrait", "styled", "cover-worthy",
+        "publication", "feature image", "hero image", "direct gaze", "profile",
+        "wardrobe", "set design", "production design", "high-end"
+      ],
+      "works_best_with": ["midjourney", "flux", "chatgpt-images", "google-imagen"],
+      "avoid_with": ["recraft", "ideogram"],
+      "avoid_reason": "Editorial style requires strong photorealism or artistic quality; Recraft and Ideogram are design/graphic focused.",
+      "aspect_ratio_preferences": ["2:3", "3:4", "4:3", "1:1"],
+      "model_prompt_override": {
+        "midjourney": "'[SUBJECT], editorial photography, magazine cover, [LIGHTING], [STYLING], [MOOD], shot for [PUBLICATION TYPE], --ar [RATIO] --style raw'",
+        "chatgpt-images": "'An editorial photograph for a magazine cover featuring [SUBJECT]. [COMPOSITION] with room for headlines at the top. [LIGHTING]. [STYLING]. The mood is [MOOD]. Shot in the style of [PHOTOGRAPHER REFERENCE].'"
+      }
+    }
+  ],
+
+  "lens_selection_rules": {
+    "_description": "How to select lenses when generating multiple prompt variants.",
+    "default_count": 3,
+    "max_count": 6,
+    "selection_strategy": "diversify_structural_approach",
+    "rules": [
+      "Never select two lenses that produce similar structural outputs (e.g., PHOTOGRAPHIC + EDITORIAL are too similar — pick one).",
+      "At least one lens must be compatible with the user's specified art style if the user provided one.",
+      "If the user specified a model, only select lenses that list that model in works_best_with (or avoid_with is empty).",
+      "Rotate lens selection across sessions for the same user to provide fresh perspectives."
+    ]
+  }
+}

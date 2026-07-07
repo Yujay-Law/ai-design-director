@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_description": "Export format mappings. Maps delivery platforms and use cases to recommended formats, color spaces, DPI, and compression settings. To add a new platform: append an entry to the 'mappings' object.",
+
+  "mappings": {
+    "website_web_app": {
+      "platform": "Website / Web App",
+      "primary_format": "webp",
+      "fallback_format": "png",
+      "color_space": "sRGB",
+      "dpi": 72,
+      "compression": "lossy_balanced",
+      "max_file_size_kb": 200,
+      "notes": "WebP for modern browsers with PNG fallback. Optimize for load speed.",
+      "variants": [
+        { "name": "retina_2x", "scale_factor": 2, "suffix": "@2x" },
+        { "name": "retina_3x", "scale_factor": 3, "suffix": "@3x" }
+      ]
+    },
+    "mobile_app": {
+      "platform": "Mobile App",
+      "primary_format": "png",
+      "fallback_format": "webp",
+      "color_space": "sRGB",
+      "dpi": 72,
+      "compression": "lossless",
+      "notes": "PNG for native apps. Provide 1x, 2x, 3x variants.",
+      "variants": [
+        { "name": "mdpi_1x", "scale_factor": 1, "suffix": "" },
+        { "name": "xhdpi_2x", "scale_factor": 2, "suffix": "@2x" },
+        { "name": "xxhdpi_3x", "scale_factor": 3, "suffix": "@3x" }
+      ]
+    },
+    "social_media": {
+      "platform": "Social Media",
+      "primary_format": "png",
+      "fallback_format": "jpg",
+      "color_space": "sRGB",
+      "dpi": 72,
+      "compression": "lossy_balanced",
+      "notes": "PNG for quality. JPG for file size when appropriate. Check platform-specific dimension requirements.",
+      "platform_specifics": {
+        "instagram_post": { "dimensions": "1080x1080", "ratio": "1:1" },
+        "instagram_story": { "dimensions": "1080x1920", "ratio": "9:16" },
+        "linkedin_post": { "dimensions": "1200x627", "ratio": "1.91:1" },
+        "twitter_post": { "dimensions": "1200x675", "ratio": "16:9" },
+        "facebook_post": { "dimensions": "1200x630", "ratio": "1.91:1" }
+      }
+    },
+    "print": {
+      "platform": "Print",
+      "primary_format": "pdf",
+      "fallback_format": "tiff",
+      "color_space": "CMYK",
+      "dpi": 300,
+      "compression": "lossless",
+      "notes": "CMYK for professional printing. Minimum 300 DPI. Include bleed if specified.",
+      "variants": [
+        { "name": "print_300dpi", "dpi": 300, "suffix": "_print" },
+        { "name": "high_quality_600dpi", "dpi": 600, "suffix": "_hq" }
+      ]
+    },
+    "presentation": {
+      "platform": "Presentation",
+      "primary_format": "png",
+      "fallback_format": "jpg",
+      "color_space": "sRGB",
+      "dpi": 150,
+      "compression": "lossless",
+      "notes": "PNG for presentations. 150 DPI balances quality and file size for slides.",
+      "dimensions": {
+        "standard_4_3": "1024x768",
+        "widescreen_16_9": "1920x1080"
+      }
+    },
+    "digital_advertising": {
+      "platform": "Digital Advertising",
+      "primary_format": "jpg",
+      "fallback_format": "png",
+      "color_space": "sRGB",
+      "dpi": 72,
+      "compression": "lossy_balanced",
+      "max_file_size_kb": 150,
+      "notes": "Ad platforms often have strict file size limits. Verify platform requirements.",
+      "common_sizes": [
+        { "name": "leaderboard", "dimensions": "728x90" },
+        { "name": "medium_rectangle", "dimensions": "300x250" },
+        { "name": "skyscraper", "dimensions": "160x600" },
+        { "name": "large_leaderboard", "dimensions": "970x90" }
+      ]
+    },
+    "email_marketing": {
+      "platform": "Email Marketing",
+      "primary_format": "jpg",
+      "fallback_format": "png",
+      "color_space": "sRGB",
+      "dpi": 72,
+      "compression": "lossy_optimized",
+      "max_file_size_kb": 100,
+      "notes": "Optimize aggressively for email. Many clients block large images. Max width typically 600px."
+    },
+    "merchandise": {
+      "platform": "Merchandise / Physical Product",
+      "primary_format": "png",
+      "fallback_format": "tiff",
+      "color_space": "CMYK",
+      "dpi": 300,
+      "compression": "lossless",
+      "transparency": true,
+      "notes": "High resolution with transparency if needed for printing on products. CMYK for accurate color reproduction."
+    },
+    "billboard": {
+      "platform": "Billboard / Large Format",
+      "primary_format": "tiff",
+      "fallback_format": "pdf",
+      "color_space": "CMYK",
+      "dpi": 150,
+      "compression": "lossless",
+      "notes": "Large format printing can use lower DPI (viewing distance). Verify printer specifications."
+    },
+    "video_thumbnail": {
+      "platform": "Video Thumbnail / Cover",
+      "primary_format": "jpg",
+      "fallback_format": "png",
+      "color_space": "sRGB",
+      "dpi": 72,
+      "compression": "lossy_balanced",
+      "max_file_size_kb": 2000,
+      "notes": "YouTube thumbnails: 1280x720, under 2MB. Strong contrast for small-screen visibility."
+    },
+    "internal_documentation": {
+      "platform": "Internal Documentation",
+      "primary_format": "png",
+      "fallback_format": "webp",
+      "color_space": "sRGB",
+      "dpi": 72,
+      "compression": "lossy_balanced",
+      "notes": "Web-optimized for internal wikis and documentation platforms."
+    },
+    "logo_asset": {
+      "platform": "Logo / Brand Asset",
+      "primary_format": "svg",
+      "fallback_formats": ["png", "pdf"],
+      "color_space": "sRGB",
+      "dpi": null,
+      "compression": "lossless",
+      "transparency": true,
+      "notes": "SVG as primary (infinitely scalable). PNG fallback. Provide dark/light variants and icon-only version.",
+      "variants": [
+        { "name": "full_color", "suffix": "_color" },
+        { "name": "monochrome_dark", "suffix": "_dark" },
+        { "name": "monochrome_light", "suffix": "_light" },
+        { "name": "icon_only", "suffix": "_icon" }
+      ]
+    }
+  }
+}

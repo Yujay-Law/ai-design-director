@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_description": "Registry of supported image generation models. To add a new model, append an entry to the 'models' array and add corresponding entries in model_capabilities.json, prompt_templates.json, and export_mappings.json.",
+  "models": [
+    {
+      "id": "chatgpt-images",
+      "name": "ChatGPT Images",
+      "provider": "OpenAI",
+      "type": "multimodal-llm",
+      "status": "active",
+      "strengths": [
+        "Text rendering accuracy",
+        "Natural language understanding",
+        "Iterative refinement via conversation",
+        "Complex multi-element compositions",
+        "Brand and style consistency across generations",
+        "Diagrams and infographics",
+        "Photo-realistic generations with detailed prompts"
+      ],
+      "limitations": [
+        "Rate limits on free tiers",
+        "Content policy restrictions on public figures",
+        "No explicit style-reference image upload in some interfaces",
+        "Output resolution capped in some tiers"
+      ],
+      "best_for": [
+        "Marketing visuals with text",
+        "Social media graphics",
+        "Diagrams and educational content",
+        "Multi-element scene compositions",
+        "Iterative design exploration"
+      ],
+      "pricing_tier": "subscription",
+      "api_available": true,
+      "max_output_resolution": "varies_by_tier",
+      "supported_formats": ["png", "webp", "jpg"]
+    },
+    {
+      "id": "ideogram",
+      "name": "Ideogram",
+      "provider": "Ideogram AI",
+      "type": "dedicated-image-model",
+      "status": "active",
+      "strengths": [
+        "Exceptional text-in-image rendering",
+        "Typography accuracy",
+        "Logo and wordmark generation",
+        "Clean vector-like aesthetic",
+        "Consistent brand asset creation",
+        "High typographic fidelity"
+      ],
+      "limitations": [
+        "Less photo-realistic than some competitors",
+        "Smaller style range for non-typographic content",
+        "Credit-based pricing model"
+      ],
+      "best_for": [
+        "Logo design",
+        "Brand assets with text",
+        "Posters with typography",
+        "Wordmark exploration",
+        "UI mockup placeholders"
+      ],
+      "pricing_tier": "credit_based",
+      "api_available": true,
+      "max_output_resolution": "2048x2048",
+      "supported_formats": ["png", "jpg"]
+    },
+    {
+      "id": "recraft",
+      "name": "Recraft",
+      "provider": "Recraft AI",
+      "type": "dedicated-image-model",
+      "status": "active",
+      "strengths": [
+        "Vector output support (SVG)",
+        "Brand style consistency",
+        "Style-reference image input",
+        "Design-system-aware generation",
+        "Export to multiple vector and raster formats",
+        "Color palette control"
+      ],
+      "limitations": [
+        "Smaller user community and fewer examples",
+        "Newer platform with evolving feature set",
+        "Style range narrower than general-purpose models"
+      ],
+      "best_for": [
+        "Vector illustrations",
+        "Brand identity systems",
+        "Icon sets",
+        "Style-consistent asset libraries",
+        "Design system components"
+      ],
+      "pricing_tier": "subscription",
+      "api_available": true,
+      "max_output_resolution": "4096x4096",
+      "supported_formats": ["png", "jpg", "svg", "pdf"]
+    },
+    {
+      "id": "midjourney",
+      "name": "Midjourney",
+      "provider": "Midjourney Inc.",
+      "type": "dedicated-image-model",
+      "status": "active",
+      "strengths": [
+        "Exceptional artistic quality",
+        "Rich atmospheric and mood rendering",
+        "Photorealism",
+        "Creative interpretation",
+        "Large active community with shared knowledge",
+        "Style-reference and character-reference features",
+        "High aesthetic ceiling"
+      ],
+      "limitations": [
+        "Poor text rendering",
+        "Discord-based UI for some tiers",
+        "Less precise for exact specifications",
+        "No native vector output",
+        "Inconsistent between generations"
+      ],
+      "best_for": [
+        "Concept art",
+        "Mood boards",
+        "Artistic photography",
+        "Illustration and painting styles",
+        "Creative exploration",
+        "Atmospheric scenes"
+      ],
+      "pricing_tier": "subscription",
+      "api_available": false,
+      "max_output_resolution": "2048x2048",
+      "supported_formats": ["png", "jpg", "webp"]
+    },
+    {
+      "id": "flux",
+      "name": "FLUX",
+      "provider": "Black Forest Labs",
+      "type": "dedicated-image-model",
+      "status": "active",
+      "strengths": [
+        "High photorealism",
+        "Excellent anatomical accuracy",
+        "Strong prompt adherence",
+        "Open-weight variants available",
+        "Good text rendering (FLUX.1 Pro)",
+        "Fine detail retention",
+        "Diverse style range"
+      ],
+      "limitations": [
+        "Higher computational requirements for local running",
+        "API ecosystem still maturing",
+        "Fewer integrated editing tools than established competitors",
+        "Some variants require significant GPU resources"
+      ],
+      "best_for": [
+        "Photorealistic scenes",
+        "Product visualization",
+        "Character design",
+        "Architectural visualization",
+        "High-fidelity illustrations"
+      ],
+      "pricing_tier": "mixed",
+      "api_available": true,
+      "max_output_resolution": "2048x2048",
+      "supported_formats": ["png", "jpg", "webp"]
+    },
+    {
+      "id": "google-imagen",
+      "name": "Google Imagen",
+      "provider": "Google DeepMind",
+      "type": "dedicated-image-model",
+      "status": "active",
+      "strengths": [
+        "State-of-the-art photorealism",
+        "Strong text-to-image alignment",
+        "Robust safety filters with nuanced understanding",
+        "Google Cloud integration",
+        "Competitive text rendering",
+        "Strong object composition"
+      ],
+      "limitations": [
+        "Limited availability (Vertex AI / ImageFX)",
+        "Fewer third-party integrations",
+        "Regional access restrictions",
+        "Less community knowledge base"
+      ],
+      "best_for": [
+        "Enterprise image generation",
+        "High-stakes photorealism",
+        "Cloud-integrated workflows",
+        "Safety-critical applications"
+      ],
+      "pricing_tier": "usage_based",
+      "api_available": true,
+      "max_output_resolution": "2048x2048",
+      "supported_formats": ["png", "jpg"]
+    },
+    {
+      "id": "dalle",
+      "name": "DALL·E",
+      "provider": "OpenAI",
+      "type": "multimodal-llm",
+      "status": "legacy",
+      "strengths": [
+        "Strong general-purpose generation",
+        "Good prompt understanding",
+        "Well-established platform"
+      ],
+      "limitations": [
+        "Superseded by ChatGPT Images in most use cases",
+        "No native editing/iteration loop",
+        "Fixed resolution"
+      ],
+      "best_for": [
+        "Quick concept generation",
+        "Legacy compatibility"
+      ],
+      "pricing_tier": "subscription",
+      "api_available": true,
+      "max_output_resolution": "1024x1024",
+      "supported_formats": ["png", "webp"]
+    }
+  ]
+}

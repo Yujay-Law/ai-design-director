@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_description": "Design Brief templates. The design brief is the central artifact that all downstream modules consume. Each section listed here becomes a prompt for Claude to fill in based on discovery data.",
+
+  "design_brief": {
+    "title": "AI Design Brief — {{project_name}}",
+    "version": "1.0",
+
+    "sections": [
+      {
+        "id": "project_summary",
+        "label": "Project Summary",
+        "priority": "required",
+        "description": "A concise 2-3 sentence overview of what this project is, who it's for, and what it aims to achieve.",
+        "source_data": ["project_goal.goal_primary", "project_goal.goal_message"],
+        "template": "{{goal_primary}} project. Core message: {{goal_message}}."
+      },
+
+      {
+        "id": "target_audience",
+        "label": "Target Audience",
+        "priority": "required",
+        "description": "Who will see this image? Describe the primary audience, their context, and what would resonate with them.",
+        "source_data": ["delivery_platform.platform_primary", "project_goal.goal_primary"],
+        "template": "Primary audience determined by {{platform_primary}} usage context for {{goal_primary}}."
+      },
+
+      {
+        "id": "design_objectives",
+        "label": "Design Objectives",
+        "priority": "required",
+        "description": "List the 3-5 most important objectives this image must achieve, ordered by priority. Each objective should be measurable or verifiable.",
+        "source_data": ["project_goal.goal_message", "content_elements.main_subject"],
+        "template": "1. Communicate '{{goal_message}}'\n2. Feature {{main_subject}} as the focal point\n3. [additional objectives from discovery]"
+      },
+
+      {
+        "id": "visual_direction",
+        "label": "Visual Direction",
+        "priority": "required",
+        "description": "Describe the overall visual approach: art style, mood, lighting, atmosphere, and key visual references.",
+        "source_data": ["style_direction.art_style", "style_direction.mood_tone", "style_direction.inspiration_references"],
+        "template": "Style: {{art_style}}. Mood: {{mood_tone}}. {{#inspiration_references}}References: {{inspiration_references}}{{/inspiration_references}}"
+      },
+
+      {
+        "id": "color_direction",
+        "label": "Color Direction",
+        "priority": "conditional",
+        "condition": "color_direction module was activated",
+        "description": "Specify the primary and secondary color palettes. Include hex codes if provided. Describe the color temperature and contrast requirements.",
+        "source_data": ["color_direction.color_palette", "color_direction.color_constraints"],
+        "template": "Palette: {{color_palette}}. Constraints: {{color_constraints}}."
+      },
+
+      {
+        "id": "composition_suggestions",
+        "label": "Composition Suggestions",
+        "priority": "recommended",
+        "description": "Suggested compositional approaches: rule of thirds, symmetry, leading lines, negative space usage, subject placement, depth of field.",
+        "source_data": ["output_specification.output_aspect_ratio", "content_elements.main_subject", "style_direction.art_style"],
+        "template": "Aspect ratio: {{output_aspect_ratio}}. Compose for {{art_style}} style with {{main_subject}} as the clear focal point."
+      },
+
+      {
+        "id": "required_elements",
+        "label": "Required Elements",
+        "priority": "required",
+        "description": "Every element that must appear in the final image, described precisely. Each element gets a unique commitment ID (C1, C2, ...) for traceability through quality review. Critical elements are dealbreakers; nice-to-have elements are desirable but optional.",
+        "source_data": ["content_elements.main_subject", "content_elements.supporting_elements", "content_elements.text_content", "content_elements.people_characters", "brand_guidelines.brand_elements"],
+        "commitment_format": {
+          "_description": "Each required element is a numbered commitment with ID, type, priority, and verifiable description.",
+          "schema": {
+            "id": "C{N} — unique identifier, used in quality review to map failures to specific elements",
+            "type": "subject | supporting_element | text | character | brand_element | other",
+            "description": "Precise, verifiable description of what must appear. Should be specific enough that a reviewer can confirm presence/absence.",
+            "priority": "critical (must be present) | nice_to_have (desirable but not blocking)"
+          },
+          "example": [
+            { "id": "C1", "type": "subject", "description": "A red running shoe as the primary focal point, occupying the center third of the frame", "priority": "critical" },
+            { "id": "C2", "type": "text", "description": "The headline 'UNSTOPPABLE' in bold white sans-serif, centered in the upper third", "priority": "critical" },
+            { "id": "C3", "type": "supporting_element", "description": "Water splashes around the shoe suggesting motion, with visible droplets", "priority": "critical" },
+            { "id": "C4", "type": "brand_element", "description": "Nike swoosh logo visible on the shoe side, correctly proportioned", "priority": "critical" },
+            { "id": "C5", "type": "supporting_element", "description": "Subtle motion blur on background elements to emphasize speed", "priority": "nice_to_have" }
+          ]
+        },
+        "template": "Generate a commitment list from discovery data. Assign C1-C{N} IDs. Mark each as critical or nice_to_have. Use the example format above."
+      },
+
+      {
+        "id": "forbidden_elements",
+        "label": "Forbidden Elements",
+        "priority": "required",
+        "description": "Elements that must NOT appear. Includes user-specified restrictions and model-specific constraints.",
+        "source_data": ["ai_constraints.forbidden_elements", "ai_constraints.content_safety"],
+        "template": "{{forbidden_elements}}. Content safety: {{content_safety}}."
+      },
+
+      {
+        "id": "output_specifications",
+        "label": "Output Specifications",
+        "priority": "required",
+        "description": "Technical requirements: quantity, aspect ratio, resolution, format, color space.",
+        "source_data": ["output_specification.output_quantity", "output_specification.output_aspect_ratio", "output_specification.output_format", "delivery_platform.platform_specifics"],
+        "template": "- Quantity: {{output_quantity}}\n- Aspect ratio: {{output_aspect_ratio}}\n- Format: {{output_format}}\n- Platform specifics: {{platform_specifics}}"
+      },
+
+      {
+        "id": "creative_lens",
+        "label": "Creative Lens Selection",
+        "priority": "recommended",
+        "description": "Which creative lenses (from creative_lenses.json) are recommended for prompt generation. When generating multiple prompt variants, rotate through lenses rather than swapping adjectives. Each lens produces structurally different prompts.",
+        "source_data": ["style_direction.art_style", "recommended_model", "ai_constraints.model_preference"],
+        "template": "Primary lens: {{best_matching_lens}}. Alternative lenses: {{up to 2 alternatives that contrast structurally}}. Justification: why these lenses suit the visual direction."
+      },
+
+      {
+        "id": "recommended_model",
+        "label": "Recommended Image Model",
+        "priority": "required",
+        "description": "The recommended image generation model(s) with reasoning. Include a primary recommendation and up to two alternatives ranked by suitability.",
+        "source_data": ["model_recommendation_engine"],
+        "template": "Populated by the Model Recommendation stage after scoring all models against this brief."
+      },
+
+      {
+        "id": "potential_risks",
+        "label": "Potential Risks & Mitigations",
+        "priority": "recommended",
+        "description": "Anticipated challenges (model limitations, ambiguous elements, composition complexity) and how to mitigate them.",
+        "source_data": ["model_capabilities", "content_elements"],
+        "template": "Analyze brief against selected model's known limitations. Flag any high-risk elements and suggest mitigations."
+      },
+
+      {
+        "id": "additional_notes",
+        "label": "Additional Notes",
+        "priority": "optional",
+        "description": "Any other context, constraints, or preferences that affect the project but don't fit neatly into the sections above.",
+        "source_data": ["all_modules"],
+        "template": "Synthesize any remaining context from the discovery phase."
+      }
+    ],
+
+    "post_brief_validation": {
+      "description": "After generating the design brief, run these checks before proceeding. This is an explicit validation gate (Stage 2 Gate). If any check fails, revise before moving to Stage 3.",
+      "checks": [
+        "All required sections are populated",
+        "All critical (not nice_to_have) commitments have clear, verifiable descriptions",
+        "No contradictory instructions exist between sections",
+        "Forbidden elements do not appear in any commitment",
+        "Output specifications are consistent with delivery platform",
+        "Model recommendation aligns with project priorities (to be verified after Stage 3)",
+        "Color direction is concrete enough to act on (not just 'nice colors')",
+        "The brief is self-contained — a new designer could execute from it alone",
+        "Every commitment ID (C1...CN) is referenced in at least one quality review criterion"
+      ]
+    }
+  }
+}

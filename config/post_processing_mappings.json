@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_description": "Post-processing operation mappings. Each operation defines what it does, when it should be applied, which tools support it, and recommended settings. To add a new operation: append an entry to the 'operations' object.",
+
+  "operations": {
+    "background_removal": {
+      "id": "background_removal",
+      "label": "Background Removal",
+      "description": "Remove the background from generated images, producing a transparent PNG or isolating the subject.",
+      "when_to_apply": [
+        "Subject needs to be placed on different backgrounds",
+        "Logo or icon generation",
+        "Product images for e-commerce",
+        "Character assets for compositing"
+      ],
+      "recommended_tools": [
+        { "name": "remove.bg", "type": "api", "notes": "Good for photos and simple subjects" },
+        { "name": "Adobe Photoshop", "type": "desktop", "notes": "Best quality for complex edges" },
+        { "name": "clipdrop.co", "type": "web", "notes": "Free tier available, good results" },
+        { "name": "rembg", "type": "cli", "notes": "Open-source Python library, good for batch processing" }
+      ],
+      "output_format": "png",
+      "requires_transparency": true
+    },
+
+    "upscaling": {
+      "id": "upscaling",
+      "label": "Upscaling / Resolution Enhancement",
+      "description": "Increase image resolution while preserving or enhancing detail. Critical when generating at lower resolutions and needing print-quality output.",
+      "when_to_apply": [
+        "Print output requires 300+ DPI",
+        "Generated resolution is below target",
+        "Large format display (billboard, signage)",
+        "Detail enhancement for close inspection"
+      ],
+      "recommended_tools": [
+        { "name": "Topaz Gigapixel AI", "type": "desktop", "notes": "Best-in-class AI upscaling" },
+        { "name": "Upscayl", "type": "desktop", "notes": "Open-source alternative, good results" },
+        { "name": "Real-ESRGAN", "type": "cli", "notes": "Open-source, excellent for photos and illustrations" },
+        { "name": "waifu2x", "type": "web", "notes": "Good for illustrations and anime style" }
+      ],
+      "scale_factors": [2, 4, 8],
+      "typical_settings": {
+        "photo": { "model": "realesrgan-x4plus", "denoise": 0.5 },
+        "illustration": { "model": "realesrgan-x4plus-anime", "denoise": 0.3 }
+      }
+    },
+
+    "color_correction": {
+      "id": "color_correction",
+      "label": "Color Correction / Grading",
+      "description": "Adjust color balance, contrast, brightness, and saturation to match brand guidelines or achieve a specific look.",
+      "when_to_apply": [
+        "Brand colors need exact matching",
+        "Generated image colors are off",
+        "Consistent look across multiple images",
+        "CMYK conversion for print",
+        "Creating a specific color grade (cinematic, vintage, etc.)"
+      ],
+      "recommended_tools": [
+        { "name": "Adobe Lightroom", "type": "desktop", "notes": "Best for batch color grading" },
+        { "name": "Adobe Photoshop", "type": "desktop", "notes": "Most control for single images" },
+        { "name": "ImageMagick", "type": "cli", "notes": "Good for automated batch processing" },
+        { "name": "Pillow (Python)", "type": "library", "notes": "Programmatic color adjustments" }
+      ],
+      "operations_available": [
+        "white_balance",
+        "exposure",
+        "contrast",
+        "saturation",
+        "hue_shift",
+        "curves",
+        "levels",
+        "color_balance",
+        "lut_application"
+      ]
+    },
+
+    "format_conversion": {
+      "id": "format_conversion",
+      "label": "Format Conversion",
+      "description": "Convert images between formats (PNG, JPG, WebP, TIFF, PDF, SVG). Includes color space conversion.",
+      "when_to_apply": [
+        "Generated format doesn't match delivery requirements",
+        "Need multiple format outputs",
+        "Converting raster to different raster format",
+        "Color space conversion (RGB to CMYK)"
+      ],
+      "recommended_tools": [
+        { "name": "ImageMagick", "type": "cli", "notes": "Universal format conversion, excellent for batch" },
+        { "name": "sharp", "type": "library", "notes": "Node.js library, very fast" },
+        { "name": "Pillow (Python)", "type": "library", "notes": "Python-native format conversion" },
+        { "name": "FFmpeg", "type": "cli", "notes": "Good for image sequences" }
+      ],
+      "format_matrix": {
+        "png_to_jpg": { "command": "convert input.png -quality 90 output.jpg", "notes": "Lossy, no transparency" },
+        "png_to_webp": { "command": "convert input.png -quality 85 output.webp", "notes": "Lossy/lossless, supports transparency" },
+        "png_to_tiff": { "command": "convert input.png -compress lzw output.tiff", "notes": "Lossless, large files" },
+        "png_to_pdf": { "command": "convert input.png output.pdf", "notes": "Embeds raster in PDF" },
+        "rgb_to_cmyk": { "command": "convert input.png -colorspace CMYK output.tiff", "notes": "For print preparation" }
+      }
+    },
+
+    "vectorization": {
+      "id": "vectorization",
+      "label": "Vectorization (Raster to SVG)",
+      "description": "Convert raster images to vector graphics. Essential for logos, icons, and illustrations that need infinite scalability.",
+      "when_to_apply": [
+        "Logo or icon needs infinite scaling",
+        "Print production requires vector art",
+        "Illustration needs to be edited in vector software",
+        "Brand assets for multiple resolutions"
+      ],
+      "recommended_tools": [
+        { "name": "Adobe Illustrator (Image Trace)", "type": "desktop", "notes": "Best quality, most control" },
+        { "name": "Vectorizer.ai", "type": "web", "notes": "AI-powered, excellent results" },
+        { "name": "Potrace", "type": "cli", "notes": "Open-source, good for clean line art" },
+        { "name": "VTracer", "type": "cli", "notes": "Open-source, good for illustrations" },
+        { "name": "Inkscape (Trace Bitmap)", "type": "desktop", "notes": "Free alternative to Illustrator" }
+      ],
+      "best_for_styles": [
+        "flat_vector",
+        "line_art",
+        "minimalist",
+        "icon",
+        "logo"
+      ],
+      "notes": "Vectorization quality depends heavily on source image style. Not suitable for photorealistic images."
+    },
+
+    "cropping_resizing": {
+      "id": "cropping_resizing",
+      "label": "Cropping / Resizing",
+      "description": "Crop to specific aspect ratios or resize to exact pixel dimensions for platform requirements.",
+      "when_to_apply": [
+        "Generated aspect ratio doesn't match target platform",
+        "Need multiple size variants",
+        "Remove unwanted edge artifacts",
+        "Reframe composition"
+      ],
+      "recommended_tools": [
+        { "name": "ImageMagick", "type": "cli", "notes": "Best for batch and precise dimensions" },
+        { "name": "sharp", "type": "library", "notes": "Fast Node.js resizing" },
+        { "name": "Pillow (Python)", "type": "library", "notes": "Flexible Python-based cropping" }
+      ],
+      "cropping_strategies": [
+        "center_crop",
+        "smart_crop (content-aware)",
+        "top_align",
+        "custom_coordinates"
+      ]
+    },
+
+    "transparency": {
+      "id": "transparency",
+      "label": "Transparency / Alpha Channel",
+      "description": "Add or ensure transparency support. Critical for logos, icons, overlays, and compositing assets.",
+      "when_to_apply": [
+        "Logo or icon delivery",
+        "UI elements for apps/websites",
+        "Overlay graphics",
+        "Product cutouts"
+      ],
+      "recommended_tools": [
+        { "name": "Adobe Photoshop", "type": "desktop", "notes": "Best for complex transparency work" },
+        { "name": "GIMP", "type": "desktop", "notes": "Free alternative" },
+        { "name": "ImageMagick", "type": "cli", "notes": "Good for adding alpha to solid backgrounds" },
+        { "name": "remove.bg + composite", "type": "api", "notes": "Combined workflow for subject isolation" }
+      ],
+      "output_format": "png",
+      "requires_alpha": true
+    },
+
+    "compression": {
+      "id": "compression",
+      "label": "Compression Optimization",
+      "description": "Optimize file size for web delivery without visible quality loss. Balance between file size and visual fidelity.",
+      "when_to_apply": [
+        "Web delivery with bandwidth constraints",
+        "Email marketing (strict size limits)",
+        "Large batch of images for gallery",
+        "Ad platform file size limits"
+      ],
+      "recommended_tools": [
+        { "name": "TinyPNG / TinyJPG", "type": "web", "notes": "Excellent lossy compression for PNG/JPG" },
+        { "name": "ImageOptim", "type": "desktop", "notes": "Mac-native, lossless compression" },
+        { "name": "sharp", "type": "library", "notes": "Programmatic WebP/AVIF compression" },
+        { "name": "mozjpeg", "type": "cli", "notes": "Best JPG compression" },
+        { "name": "oxipng", "type": "cli", "notes": "Lossless PNG optimization" }
+      ],
+      "targets": {
+        "web_standard": { "max_kb": 200, "format": "webp", "quality": 85 },
+        "web_aggressive": { "max_kb": 100, "format": "webp", "quality": 75 },
+        "email": { "max_kb": 100, "format": "jpg", "quality": 80 },
+        "lossless": { "max_kb": null, "format": "png", "quality": 100 }
+      }
+    },
+
+    "metadata_embedding": {
+      "id": "metadata_embedding",
+      "label": "Metadata Embedding",
+      "description": "Embed copyright, attribution, keywords, and AI-generation disclosure metadata into image files.",
+      "when_to_apply": [
+        "Professional delivery with attribution",
+        "Stock asset preparation",
+        "Compliance with AI disclosure requirements",
+        "SEO optimization for web images"
+      ],
+      "recommended_tools": [
+        { "name": "exiftool", "type": "cli", "notes": "Universal metadata tool" },
+        { "name": "Pillow (Python)", "type": "library", "notes": "Basic EXIF/IPTC writing" }
+      ],
+      "fields": [
+        "copyright",
+        "creator",
+        "description",
+        "keywords",
+        "ai_generation_disclosure",
+        "license"
+      ]
+    },
+
+    "svg_optimization": {
+      "id": "svg_optimization",
+      "label": "SVG Optimization",
+      "description": "Clean and optimize SVG files: remove unnecessary metadata, simplify paths, minify for web use.",
+      "when_to_apply": [
+        "SVG output for web (file size matters)",
+        "Generated SVGs contain excess markup",
+        "Preparing icon libraries"
+      ],
+      "recommended_tools": [
+        { "name": "SVGO", "type": "cli", "notes": "Industry standard SVG optimizer" },
+        { "name": "svgomg", "type": "web", "notes": "Web GUI for SVGO" }
+      ],
+      "typical_optimizations": [
+        "remove_doctype",
+        "remove_comments",
+        "remove_metadata",
+        "cleanup_ids",
+        "merge_paths",
+        "convert_shape_to_path",
+        "minify_styles",
+        "remove_viewbox_if_unnecessary"
+      ]
+    }
+  }
+}

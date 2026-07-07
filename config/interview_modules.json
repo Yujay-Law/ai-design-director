@@ -1,0 +1,344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_description": "Requirement discovery interview modules. Each module defines a category of questions that may be asked during discovery. Modules are activated based on project type triggers. To add a new discovery category: add a module entry and reference it in the stage_triggers mapping.",
+
+  "discovery_strategy": {
+    "principle": "dynamic_interview",
+    "max_questions_per_round": 3,
+    "confidence_threshold": 0.85,
+    "description": "Ask only for missing critical information. Adapt questions based on project type. Reuse existing user information where available. Never ask more than max_questions_per_round before synthesizing and moving forward."
+  },
+
+  "modules": {
+    "project_goal": {
+      "id": "project_goal",
+      "label": "Project Goal",
+      "priority": "critical",
+      "always_ask": true,
+      "questions": [
+        {
+          "id": "goal_primary",
+          "question": "What is the primary goal of this image?",
+          "type": "select_with_other",
+          "options": [
+            "Marketing / Advertising",
+            "Brand Identity / Logo",
+            "Social Media Content",
+            "Presentation / Pitch Deck",
+            "Editorial / Publication",
+            "Product Visualization",
+            "Concept Art / Creative Exploration",
+            "Educational / Instructional",
+            "UI/UX Mockup",
+            "Personal / Artistic Project"
+          ],
+          "notes": "Determines which downstream modules to activate"
+        },
+        {
+          "id": "goal_message",
+          "question": "What is the single most important message or feeling this image should communicate?",
+          "type": "text",
+          "notes": "Captures the core emotional/communication objective"
+        }
+      ]
+    },
+
+    "delivery_platform": {
+      "id": "delivery_platform",
+      "label": "Delivery Platform",
+      "priority": "critical",
+      "always_ask": true,
+      "questions": [
+        {
+          "id": "platform_primary",
+          "question": "Where will this image primarily be used?",
+          "type": "select_with_other",
+          "options": [
+            "Website / Web App",
+            "Mobile App",
+            "Social Media (Instagram, LinkedIn, etc.)",
+            "Print (Brochure, Flyer, Poster)",
+            "Presentation (PowerPoint, Keynote)",
+            "Digital Advertising (Banner, Display)",
+            "Email Marketing",
+            "Merchandise / Physical Product",
+            "Billboard / Large Format",
+            "Video Thumbnail / Cover",
+            "Internal Documentation"
+          ],
+          "notes": "Determines aspect ratio, resolution, and format requirements"
+        },
+        {
+          "id": "platform_specifics",
+          "question": "What are the specific platform requirements or constraints?",
+          "type": "text",
+          "skip_if": "Standard requirements apply",
+          "notes": "E.g., 'Instagram Story 9:16', 'LinkedIn post 1200x627', 'Print at 300 DPI'"
+        }
+      ]
+    },
+
+    "output_specification": {
+      "id": "output_specification",
+      "label": "Output Specification",
+      "priority": "critical",
+      "always_ask": true,
+      "questions": [
+        {
+          "id": "output_quantity",
+          "question": "How many distinct images or variations do you need?",
+          "type": "text",
+          "default": "1"
+        },
+        {
+          "id": "output_aspect_ratio",
+          "question": "What aspect ratio do you need?",
+          "type": "select_with_other",
+          "options": [
+            "1:1 (Square)",
+            "4:3 (Standard)",
+            "3:2 (Classic Photo)",
+            "16:9 (Widescreen)",
+            "9:16 (Vertical / Story)",
+            "2:3 (Portrait)",
+            "3:4 (Standard Portrait)",
+            "21:9 (Ultrawide)",
+            "Custom (I'll specify)"
+          ],
+          "notes": "Maps to platform requirements"
+        },
+        {
+          "id": "output_format",
+          "question": "What output format do you need?",
+          "type": "select_with_other",
+          "options": [
+            "PNG (general use, lossless)",
+            "JPG (web, compressed)",
+            "WebP (modern web)",
+            "SVG (vector, scalable)",
+            "PDF (print-ready)",
+            "TIFF (high-quality print)",
+            "Multiple formats (I'll specify)"
+          ],
+          "notes": "Determines final export config"
+        }
+      ]
+    },
+
+    "content_elements": {
+      "id": "content_elements",
+      "label": "Content Elements",
+      "priority": "high",
+      "triggers": ["always"],
+      "questions": [
+        {
+          "id": "main_subject",
+          "question": "What is the main subject or focal point of the image?",
+          "type": "text",
+          "notes": "The primary thing the viewer should see first"
+        },
+        {
+          "id": "supporting_elements",
+          "question": "What supporting elements should be included? (background, props, secondary subjects, etc.)",
+          "type": "text",
+          "default": "None specific — the focus should remain on the main subject"
+        },
+        {
+          "id": "text_content",
+          "question": "Does the image need to include any text? If so, what text and where?",
+          "type": "text",
+          "default": "No text needed"
+        },
+        {
+          "id": "people_characters",
+          "question": "Should the image include people or characters? If so, describe them.",
+          "type": "text",
+          "default": "No people needed"
+        }
+      ]
+    },
+
+    "style_direction": {
+      "id": "style_direction",
+      "label": "Style Direction",
+      "priority": "high",
+      "triggers": ["always"],
+      "questions": [
+        {
+          "id": "art_style",
+          "question": "What artistic style should the image use?",
+          "type": "select_with_other",
+          "options": [
+            "Photorealistic",
+            "3D Render / CGI",
+            "Flat Vector Illustration",
+            "Isometric Illustration",
+            "Line Art / Minimalist",
+            "Watercolor",
+            "Oil Painting Style",
+            "Digital Art",
+            "Anime / Manga",
+            "Pencil Sketch",
+            "Collage / Mixed Media",
+            "Pixel Art",
+            "Gradient / Abstract",
+            "Corporate / Clean",
+            "Editorial Photography"
+          ],
+          "notes": "The core visual style determines prompt structure and model selection"
+        },
+        {
+          "id": "mood_tone",
+          "question": "What mood or tone should the image convey?",
+          "type": "multiselect",
+          "options": [
+            "Professional / Corporate",
+            "Playful / Fun",
+            "Luxurious / Premium",
+            "Calm / Serene",
+            "Energetic / Dynamic",
+            "Minimal / Clean",
+            "Warm / Inviting",
+            "Dark / Moody",
+            "Futuristic / Tech",
+            "Vintage / Retro",
+            "Natural / Organic",
+            "Bold / Dramatic"
+          ],
+          "notes": "Mood influences color palette, lighting, and composition choices"
+        },
+        {
+          "id": "inspiration_references",
+          "question": "Do you have any reference images, artists, or design inspiration you'd like me to consider?",
+          "type": "text",
+          "default": "No references — create from the brief alone"
+        }
+      ]
+    },
+
+    "color_direction": {
+      "id": "color_direction",
+      "label": "Color Direction",
+      "priority": "medium",
+      "triggers": ["brand_identity", "marketing", "presentation", "social_media", "ui_mockup"],
+      "questions": [
+        {
+          "id": "color_palette",
+          "question": "What color palette should be used?",
+          "type": "text",
+          "notes": "Describe colors, hex codes, or reference a brand palette"
+        },
+        {
+          "id": "color_constraints",
+          "question": "Are there any colors that must be avoided or must be used?",
+          "type": "text",
+          "default": "No strict constraints"
+        }
+      ]
+    },
+
+    "brand_guidelines": {
+      "id": "brand_guidelines",
+      "label": "Brand Guidelines",
+      "priority": "high",
+      "triggers": ["brand_identity", "marketing", "presentation", "social_media"],
+      "questions": [
+        {
+          "id": "brand_name",
+          "question": "What is the brand or company name?",
+          "type": "text",
+          "skip_if": "Personal project, no brand involved"
+        },
+        {
+          "id": "brand_elements",
+          "question": "What brand elements must be incorporated? (logo, fonts, specific icons, etc.)",
+          "type": "text",
+          "default": "No specific brand elements required"
+        },
+        {
+          "id": "brand_voice",
+          "question": "Describe the brand voice or personality in a few words.",
+          "type": "text",
+          "notes": "E.g., 'playful and approachable', 'serious and authoritative', 'innovative and bold'"
+        }
+      ]
+    },
+
+    "ai_constraints": {
+      "id": "ai_constraints",
+      "label": "AI Constraints & Preferences",
+      "priority": "medium",
+      "triggers": ["always"],
+      "questions": [
+        {
+          "id": "model_preference",
+          "question": "Do you have a preference for which image generation model to use?",
+          "type": "select_with_other",
+          "options": [
+            "No preference — recommend the best model",
+            "ChatGPT Images",
+            "Ideogram",
+            "Recraft",
+            "Midjourney",
+            "FLUX",
+            "Google Imagen",
+            "I'll specify another model"
+          ],
+          "notes": "If specified, we optimize prompts for that model. Otherwise, we recommend."
+        },
+        {
+          "id": "content_safety",
+          "question": "Are there any content safety or compliance requirements?",
+          "type": "text",
+          "default": "Standard content policies apply"
+        },
+        {
+          "id": "forbidden_elements",
+          "question": "What must NOT appear in the generated images?",
+          "type": "text",
+          "notes": "E.g., 'no watermarks', 'no people', 'no competitor logos', 'no weapons'"
+        }
+      ]
+    },
+
+    "post_processing": {
+      "id": "post_processing",
+      "label": "Post-Processing Requirements",
+      "priority": "low",
+      "triggers": ["brand_identity", "marketing", "print", "product_visualization", "logo"],
+      "questions": [
+        {
+          "id": "post_processing_needs",
+          "question": "What post-processing will the generated images need?",
+          "type": "multiselect",
+          "options": [
+            "No post-processing needed",
+            "Background removal",
+            "Upscaling / Resolution enhancement",
+            "Color correction / Grading",
+            "Format conversion",
+            "Vectorization (raster to SVG)",
+            "Cropping / Resizing",
+            "Transparency / Alpha channel",
+            "Metadata embedding",
+            "Compression optimization"
+          ]
+        }
+      ]
+    }
+  },
+
+  "stage_triggers": {
+    "_description": "Maps project goal selections to which discovery modules are activated beyond the always-active ones.",
+    "Marketing / Advertising": ["color_direction", "brand_guidelines", "post_processing"],
+    "Brand Identity / Logo": ["color_direction", "brand_guidelines", "post_processing"],
+    "Social Media Content": ["color_direction", "brand_guidelines"],
+    "Presentation / Pitch Deck": ["color_direction", "brand_guidelines"],
+    "Editorial / Publication": ["post_processing"],
+    "Product Visualization": ["post_processing", "color_direction"],
+    "Concept Art / Creative Exploration": [],
+    "Educational / Instructional": [],
+    "UI/UX Mockup": ["color_direction"],
+    "Personal / Artistic Project": []
+  }
+}

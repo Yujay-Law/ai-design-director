@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_description": "Model-specific prompt templates. Each template defines the prompt structure for a given model. Variables use {{variable_name}} syntax. To add a new model's templates: append a top-level key with the model ID. To add a new style category: add an entry under the model's categories.",
+
+  "chatgpt-images": {
+    "description": "ChatGPT Images excels with natural-language detailed prompts. Use conversational clarity over keyword stuffing. Include compositional and stylistic guidance inline.",
+    "default_style": "detailed-descriptive",
+    "categories": {
+      "photorealistic": {
+        "template": "Create a photorealistic image of {{subject}}. The scene should feature {{lighting}} lighting with a {{color_palette}} color palette. Composition: {{composition}}. Camera: {{camera_specs}}. Style reference: {{style_notes}}. Ensure {{quality_requirements}}. Do NOT include: {{forbidden_elements}}.",
+        "notes": "ChatGPT Images handles photorealistic requests well. Be specific about lighting and camera for best results."
+      },
+      "illustration": {
+        "template": "Create an illustration of {{subject}} in a {{art_style}} style. Use a {{color_palette}} color palette. The illustration should convey {{mood}}. Composition: {{composition}}. Key details: {{key_details}}. Medium: {{medium}}. Do NOT include: {{forbidden_elements}}.",
+        "notes": "Specify medium (digital, watercolor, ink, etc.) for consistency."
+      },
+      "graphic_design": {
+        "template": "Design a {{design_type}} for {{purpose}}. It should include {{elements}}. Use a {{color_palette}} color scheme with {{typography_style}} typography. The layout should be {{layout_style}}. Dimensions: {{dimensions}}. The {{text_content}} should appear {{text_placement}}. Do NOT include: {{forbidden_elements}}.",
+        "notes": "ChatGPT Images excels at graphic design with text. Be explicit about text content and placement."
+      },
+      "conceptual": {
+        "template": "Create a conceptual image representing {{concept}}. The visual metaphor should be {{metaphor}}. Style: {{style_direction}}. Color palette: {{color_palette}}. Mood: {{mood}}. Composition: {{composition}}. The image should communicate {{message}}. Do NOT include: {{forbidden_elements}}.",
+        "notes": "For abstract concepts, describe the visual metaphor clearly."
+      },
+      "ui_mockup": {
+        "template": "Create a {{device}} screen mockup showing {{screen_type}}. The UI should have a {{ui_style}} design style with a {{color_palette}} color scheme. Include: {{ui_elements}}. Layout: {{layout_description}}. Do NOT include any real user data or copyrighted content.",
+        "notes": "Use for quick UI concept visualization. Not for production implementation."
+      }
+    }
+  },
+
+  "ideogram": {
+    "description": "Ideogram excels with typography-heavy prompts. Lead with text content, then describe the visual treatment. Use concise, structured prompts.",
+    "default_style": "typography-forward",
+    "categories": {
+      "typography_poster": {
+        "template": "A {{design_style}} poster. The text '{{headline}}' in {{typography_style}} font style, prominently displayed {{text_placement}}. {{visual_elements}} in {{art_style}} style. Color palette: {{color_palette}}. {{mood}} atmosphere. {{dimensions}}.",
+        "notes": "Ideogram's primary strength. Put the exact text first, then describe the visual treatment."
+      },
+      "logo_design": {
+        "template": "A {{logo_type}} logo for '{{brand_name}}'. The logo features {{visual_elements}} in a {{art_style}} style. Color scheme: {{color_palette}}. The text '{{brand_name}}' rendered in {{typography_style}}. {{style_notes}}. Clean, scalable design suitable for {{usage_context}}.",
+        "notes": "Specify logo type (wordmark, lettermark, pictorial, abstract, combination)."
+      },
+      "brand_asset": {
+        "template": "A {{asset_type}} for {{brand_name}} in {{art_style}} style. Features {{visual_elements}}. Text: '{{text_content}}' in {{typography_style}}. Color palette: {{color_palette}}. Consistent with {{brand_guidelines}} brand identity.",
+        "notes": "For brand kits, social templates, and marketing collateral."
+      }
+    }
+  },
+
+  "recraft": {
+    "description": "Recraft works best with structured, design-system-oriented prompts. Emphasize consistency, format, and output requirements.",
+    "default_style": "design-system",
+    "categories": {
+      "vector_illustration": {
+        "template": "A vector illustration of {{subject}} in {{art_style}} style. Flat color palette: {{color_palette}}. Line weight: {{line_weight}}. Composition: {{composition}}. Export as SVG with {{detail_level}} detail level. The illustration should follow {{design_system}} design principles.",
+        "notes": "Mention 'vector' and 'flat color' for best SVG output. Specify line weight for consistency."
+      },
+      "icon_set": {
+        "template": "A set of {{icon_count}} icons representing {{icon_subjects}}. Style: {{icon_style}} with consistent {{line_weight}} stroke weight. Color: {{color_palette}}. Grid size: {{grid_size}}. All icons should share consistent visual language following {{design_system}} principles. Export as individual SVG files.",
+        "notes": "Generate icon sets with consistent style. Specify grid size and stroke width."
+      },
+      "brand_system": {
+        "template": "A brand identity system for {{brand_name}}. Generate: {{deliverables_list}}. Primary color palette: {{color_palette}}. Secondary palette: {{secondary_palette}}. Typography: {{typography_style}}. Visual style: {{art_style}}. All assets should be consistent and exportable in {{formats}}.",
+        "notes": "Recraft's brand consistency feature is ideal for generating matching asset sets."
+      }
+    }
+  },
+
+  "midjourney": {
+    "description": "Midjourney uses keyword-rich prompts with parameters. Use evocative language, artistic references, and technical parameters separated by commas or double colons.",
+    "default_style": "evocative-keyword",
+    "categories": {
+      "photorealistic": {
+        "template": "{{subject}}, {{scene_description}}, {{lighting}} lighting, {{camera_specs}}, {{mood}} atmosphere, photorealistic, hyperdetailed, 8K, --ar {{aspect_ratio}} --style raw --v 6.1",
+        "notes": "Use --style raw for photorealistic results. --ar for aspect ratio. Add --s for stylization level."
+      },
+      "artistic": {
+        "template": "{{subject}}, {{scene_description}}, in the style of {{art_reference}}, {{medium}}, {{color_palette}} tones, {{mood}}, {{lighting}}, artistic, highly detailed --ar {{aspect_ratio}} --s {{stylization}} --v 6.1",
+        "notes": "--s (stylization) ranges 0-1000. Higher = more artistic interpretation. Reference artists or movements for style direction."
+      },
+      "concept_art": {
+        "template": "{{subject}}, concept art, {{genre}}, {{setting}}, {{mood}}, {{color_palette}} palette, {{lighting}}, detailed environment, cinematic composition, --ar {{aspect_ratio}} --v 6.1",
+        "notes": "Use 'concept art' and genre keywords for production-oriented concept pieces."
+      },
+      "character_design": {
+        "template": "{{character_description}}, character design sheet, {{art_style}}, {{expression}} expression, {{pose}}, {{outfit_details}}, {{color_palette}} colors, full body, turnaround reference, --ar {{aspect_ratio}} --v 6.1",
+        "notes": "Use 'character design sheet' and 'turnaround reference' for multi-view outputs."
+      }
+    }
+  },
+
+  "flux": {
+    "description": "FLUX responds well to detailed descriptive prompts. Balance technical precision with creative direction. Natural language works better than keyword stuffing.",
+    "default_style": "detailed-descriptive",
+    "categories": {
+      "photorealistic": {
+        "template": "A photorealistic image of {{subject}}. {{scene_description}}. The lighting is {{lighting}}, creating {{mood}}. Camera: {{camera_specs}}. Color palette: {{color_palette}}. The image should have {{quality_requirements}} detail. Composition: {{composition}}. Do NOT include: {{forbidden_elements}}.",
+        "notes": "FLUX Pro models have excellent prompt adherence. Be specific about what you want."
+      },
+      "product_visualization": {
+        "template": "A product visualization of {{product}}, shown {{presentation_style}}. The product is placed {{setting}}. Lighting: {{lighting}}. Camera angle: {{camera_angle}}. Background: {{background}}. The materials should appear {{material_quality}}. Color accuracy is critical: {{color_palette}}.",
+        "notes": "FLUX excels at product shots with accurate material rendering."
+      },
+      "architectural": {
+        "template": "An architectural visualization of {{building_type}} in {{architectural_style}} style. {{environment}}. Time of day: {{time_of_day}}. Lighting: {{lighting}}. The materials are {{materials}}. Camera: {{camera_specs}}. The image should convey {{mood}} atmosphere. Aspect ratio: {{aspect_ratio}}.",
+        "notes": "Specify materials, time of day, and camera for architectural renders."
+      }
+    }
+  },
+
+  "google-imagen": {
+    "description": "Imagen uses natural language prompts. It has strong photorealism and safety alignment. Be descriptive and precise about what you want.",
+    "default_style": "detailed-descriptive",
+    "categories": {
+      "photorealistic": {
+        "template": "A photorealistic photograph of {{subject}}. The scene shows {{scene_description}} with {{lighting}} lighting. Shot with a {{camera_specs}} camera. The mood is {{mood}}. Colors: {{color_palette}}. The image should capture {{quality_requirements}}. Do NOT include: {{forbidden_elements}}.",
+        "notes": "Imagen has state-of-the-art photorealism. Specify camera and lighting for best results."
+      },
+      "product_photography": {
+        "template": "A professional product photograph of {{product}} on a {{background}} background. Studio lighting from {{lighting_direction}}. The product's {{key_features}} should be clearly visible. Color accurate rendering: {{color_palette}}. Camera: {{camera_specs}}. Commercial photography style.",
+        "notes": "Excellent for product photography with accurate detail and lighting."
+      }
+    }
+  },
+
+  "dalle": {
+    "description": "DALL·E uses straightforward natural language. Keep prompts clear and descriptive. Legacy support only.",
+    "default_style": "simple-descriptive",
+    "categories": {
+      "general": {
+        "template": "{{subject}}, {{scene_description}}, {{art_style}} style, {{color_palette}} colors, {{mood}} atmosphere.",
+        "notes": "Simple straightforward prompts work best. DALL·E is a legacy model — prefer ChatGPT Images for new projects."
+      }
+    }
+  }
+}
