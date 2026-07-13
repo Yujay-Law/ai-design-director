@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_description": "Template for translating a complex image brief into atomic entities, relations, layers, protected regions, deterministic assets, and verifiable questions before generation.",
+  "schema_version": "1.0",
+  "scene_graph_template": {
+    "scene_id": "project-scene-01",
+    "summary": "One sentence describing the whole scene and intended visual outcome.",
+    "canvas": {
+      "aspect_ratio": "from brief",
+      "dimensions": "from brief or platform mapping",
+      "safe_zones": [],
+      "reserved_negative_space": []
+    },
+    "camera": {
+      "viewpoint": "eye-level, high-angle, low-angle, aerial, orthographic, or specified",
+      "lens_or_perspective": "observable perspective instruction",
+      "depth_of_field": "deep, moderate, shallow, or specified",
+      "horizon": "relative position or not_applicable"
+    },
+    "global_environment": {
+      "setting": "location and background",
+      "time": "time of day or not_applicable",
+      "lighting_direction": "single coherent direction",
+      "lighting_quality": "soft, hard, diffuse, studio, or specified",
+      "weather_or_atmosphere": "optional",
+      "palette": []
+    },
+    "layers": [
+      {
+        "id": "L1",
+        "role": "background_plate | supporting_group | hero_subject | foreground_overlay | deterministic_asset | effect",
+        "depth_order": 0,
+        "generation_mode": "global | group | individual | deterministic_tool | source_asset",
+        "must_integrate_with": [],
+        "commitment_ids": []
+      }
+    ],
+    "entities": [
+      {
+        "id": "E1",
+        "type": "person | object | product | text | logo | environment | effect | structure",
+        "label": "human-readable name",
+        "count": 1,
+        "visibility_tier": "hero | supporting | background",
+        "attributes": {},
+        "action_or_state": "observable action or state",
+        "pose_or_orientation": "optional",
+        "region": "relative position or normalized bounding box",
+        "layer_id": "L1",
+        "generation_mode": "global | group | individual | deterministic_tool | source_asset",
+        "reference_required": false,
+        "commitment_ids": [],
+        "failure_risks": []
+      }
+    ],
+    "relations": [
+      {
+        "id": "R1",
+        "subject_id": "E1",
+        "predicate": "left_of | right_of | in_front_of | behind | above | below | inside | touching | holding | looking_at | interacting_with | same_identity_as",
+        "object_id": "E2",
+        "priority": "critical | nice_to_have",
+        "commitment_id": "C1"
+      }
+    ],
+    "deterministic_assets": [
+      {
+        "id": "D1",
+        "type": "exact_text | logo | table | chart | code | formula | map | ui | technical_geometry",
+        "source": "user asset or verified source",
+        "placement": "region or layer",
+        "must_not_be_generated": true,
+        "commitment_ids": []
+      }
+    ],
+    "protected_regions": [
+      {
+        "id": "P1",
+        "description": "Region or identity that must remain unchanged during editing",
+        "source": "input image or approved asset"
+      }
+    ],
+    "qa_questions": [
+      {
+        "id": "Q1",
+        "question": "A visually answerable yes/no, count, text, or relation question.",
+        "expected": "expected answer",
+        "gate": "semantic | structural | physical | symbolic | integration | continuity",
+        "priority": "critical | advisory",
+        "commitment_ids": []
+      }
+    ]
+  },
+  "construction_rules": [
+    "Create separate entities only when they need different attributes, positions, actions, references, review criteria, or generation methods.",
+    "Represent repeated background elements as one entity with a count or range unless every instance is independently important.",
+    "Convert every exact relation into a relation record and a QA question.",
+    "Move exact text, logos, data, UI, and technical geometry into deterministic_assets when pixel generation is not sufficiently reliable.",
+    "Assign each hero entity to a specific region and depth layer.",
+    "Create protected_regions before any edit-preservation task.",
+    "Keep the graph no more detailed than needed to choose a route and verify the result."
+  ]
+}

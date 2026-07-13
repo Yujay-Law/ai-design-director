@@ -1,11 +1,24 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "_description": "Registry of supported image generation models. To add a new model, append an entry to the 'models' array and add corresponding entries in model_capabilities.json, prompt_templates.json, and export_mappings.json.",
+  "_description": "Registry of supported image generation model families. Entries are dated guidance, not proof of current access or capability. To add a model, update models.json, model_capabilities.json, and prompt_templates.json; export_mappings.json changes only when delivery-platform behavior changes.",
+  "registry_version": "2.0",
+  "last_verified": null,
+  "freshness_policy": {
+    "max_age_days": 90,
+    "require_live_check_for_recommendations": true,
+    "preferred_sources": "Current official provider documentation and release notes",
+    "fallback_behavior": "Label recommendations as based on an unverified configuration snapshot. Omit uncertain version-specific parameters and do not infer runtime credentials from api_available."
+  },
   "models": [
     {
       "id": "chatgpt-images",
       "name": "ChatGPT Images",
       "provider": "OpenAI",
+      "model_variant": "current product family; verify exact model identifier at runtime",
+      "verification_status": "unverified",
+      "access_channels": ["ChatGPT", "OpenAI API when configured"],
+      "access_requirements": "Confirm a callable image-generation tool or user-provided API access before claiming execution.",
+      "source_urls": [],
       "type": "multimodal-llm",
       "status": "active",
       "strengths": [
@@ -39,6 +52,11 @@
       "id": "ideogram",
       "name": "Ideogram",
       "provider": "Ideogram AI",
+      "model_variant": "current product family; verify plan and API version at runtime",
+      "verification_status": "unverified",
+      "access_channels": ["Ideogram web application", "Ideogram API when configured"],
+      "access_requirements": "Confirm the user's plan, region, and callable API access when execution depends on them.",
+      "source_urls": [],
       "type": "dedicated-image-model",
       "status": "active",
       "strengths": [
@@ -70,6 +88,11 @@
       "id": "recraft",
       "name": "Recraft",
       "provider": "Recraft AI",
+      "model_variant": "current product family; verify raster or vector mode at runtime",
+      "verification_status": "unverified",
+      "access_channels": ["Recraft web application", "Recraft API when configured"],
+      "access_requirements": "Confirm the selected generation mode supports the requested native output format.",
+      "source_urls": [],
       "type": "dedicated-image-model",
       "status": "active",
       "strengths": [
@@ -101,6 +124,11 @@
       "id": "midjourney",
       "name": "Midjourney",
       "provider": "Midjourney Inc.",
+      "model_variant": "current service version; never hardcode a version flag without verification",
+      "verification_status": "unverified",
+      "access_channels": ["Midjourney web application", "Discord where available"],
+      "access_requirements": "Treat as manual-only unless a supported callable integration is actually present.",
+      "source_urls": [],
       "type": "dedicated-image-model",
       "status": "active",
       "strengths": [
@@ -136,6 +164,11 @@
       "id": "flux",
       "name": "FLUX",
       "provider": "Black Forest Labs",
+      "model_variant": "model family with hosted and open-weight variants; select a concrete variant before scoring",
+      "verification_status": "unverified",
+      "access_channels": ["Black Forest Labs API when configured", "partner APIs", "local open-weight runtime"],
+      "access_requirements": "Confirm the concrete variant, host, licensing, hardware, and credentials before execution.",
+      "source_urls": [],
       "type": "dedicated-image-model",
       "status": "active",
       "strengths": [
@@ -169,6 +202,11 @@
       "id": "google-imagen",
       "name": "Google Imagen",
       "provider": "Google DeepMind",
+      "model_variant": "current Imagen product family; verify exact Vertex AI model or consumer interface",
+      "verification_status": "unverified",
+      "access_channels": ["Google Cloud / Vertex AI when configured", "supported Google consumer interfaces"],
+      "access_requirements": "Confirm region, project access, enabled API, and exact model identifier before execution.",
+      "source_urls": [],
       "type": "dedicated-image-model",
       "status": "active",
       "strengths": [
@@ -200,6 +238,11 @@
       "id": "dalle",
       "name": "DALL·E",
       "provider": "OpenAI",
+      "model_variant": "legacy product family",
+      "verification_status": "unverified",
+      "access_channels": ["Legacy OpenAI interfaces when still available"],
+      "access_requirements": "Use only for explicit legacy compatibility and verify availability first.",
+      "source_urls": [],
       "type": "multimodal-llm",
       "status": "legacy",
       "strengths": [

@@ -1,5 +1,7 @@
 # Research Summary, Architecture Critique & Improvement Plan
 
+> Implementation note (2026-07-13): The v2 skill now includes Quick/Director/Review modes, a pre-model Design Brief, compositional risk scoring, scene graphs, five production routes, semantic fragmentation, post-model lens selection, a prompt-variable contract, model freshness metadata, executable cross-file and routing validation, real generation handoff, observable-only multi-gate review, targeted repair, and persistent checkpoint guidance. The improvement sections below are retained as design history.
+
 ## 1. Research Methodology
 
 The research phase examined 15+ open-source projects, academic papers, and production systems spanning six categories:

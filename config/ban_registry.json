@@ -2,8 +2,19 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "_description": "Ban registry for prompt quality enforcement. Lists words, phrases, and patterns that degrade prompt effectiveness across image generation models. The prompt generation stage (Stage 4) must validate against this registry before presenting prompts. To add a new banned item: append to the relevant category array.",
 
-  "registry_version": "1.0",
-  "last_updated": "2026-07-07",
+  "registry_version": "2.0",
+  "last_updated": "2026-07-13",
+
+  "allowed_model_terms": {
+    "photorealistic": {
+      "models": ["chatgpt-images", "midjourney", "flux", "google-imagen"],
+      "condition": "Allow only when paired with at least one observable camera, lighting, material, or surface-detail instruction. Do not use it as a standalone quality claim."
+    },
+    "photo-realistic": {
+      "models": ["chatgpt-images", "midjourney", "flux", "google-imagen"],
+      "condition": "Treat as an alias of photorealistic and apply the same grounding requirement."
+    }
+  },
 
   "categories": {
     "banned_adjectives": {
@@ -166,7 +177,7 @@
         "id": "R3",
         "name": "no_cliche_phrases",
         "severity": "warning",
-        "action": "Flag all cliché phrases. Suggest specific replacements for each."
+        "action": "Flag cliché phrases unless allowed_model_terms permits the term for the target model and its grounding condition is satisfied. Suggest specific replacements for all remaining flags."
       },
       {
         "id": "R4",

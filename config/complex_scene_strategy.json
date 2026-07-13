@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "_description": "Risk scoring and production routing for compositionally complex image requests. Score observable requirements, apply hard overrides, then choose the least complex route that can satisfy the brief reliably.",
+  "strategy_version": "1.0",
+  "risk_dimensions": {
+    "numeracy": {
+      "weight": 2,
+      "signals": ["exact object or person count", "repeated similar instances", "one-of-many exceptions"],
+      "failure_modes": ["wrong count", "duplicate or missing instance", "merged instances"]
+    },
+    "attribute_binding": {
+      "weight": 2,
+      "signals": ["different colors, clothing, materials, labels, or props assigned to similar entities"],
+      "failure_modes": ["attribute assigned to wrong entity", "attributes blended across entities"]
+    },
+    "spatial_relationships": {
+      "weight": 3,
+      "signals": ["left or right", "front or behind", "inside or under", "ordered layout", "precise placement"],
+      "failure_modes": ["reversed relation", "ambiguous placement", "collapsed depth"]
+    },
+    "occlusion_and_depth": {
+      "weight": 2,
+      "signals": ["overlapping subjects", "crowds", "foreground and background interactions", "partial visibility"],
+      "failure_modes": ["fused bodies or objects", "incorrect overlap", "broken depth ordering"]
+    },
+    "human_anatomy": {
+      "weight": 2,
+      "signals": ["visible hands", "full bodies", "unusual pose", "foreshortening", "close physical contact"],
+      "failure_modes": ["extra or missing limbs", "joint distortion", "hand or face defects"]
+    },
+    "dynamic_interaction": {
+      "weight": 3,
+      "signals": ["sports", "dance", "fighting", "hugging", "passing or holding objects", "multiple linked actions"],
+      "failure_modes": ["broken contact", "impossible action", "prop-body intersection", "incorrect gaze or direction"]
+    },
+    "exact_text_and_symbols": {
+      "weight": 4,
+      "signals": ["exact headline", "multiline copy", "Chinese text", "formula", "table", "diagram labels", "code"],
+      "failure_modes": ["misspelling", "missing glyph", "layout corruption", "incorrect symbol or data"]
+    },
+    "brand_or_exact_geometry": {
+      "weight": 4,
+      "signals": ["logo", "packaging", "product geometry", "UI component", "regulated brand layout"],
+      "failure_modes": ["distorted mark", "off-model product", "incorrect proportions", "brand inconsistency"]
+    },
+    "materials_and_physics": {
+      "weight": 2,
+      "signals": ["glass", "mirror", "water", "metal", "complex reflection", "contact shadow", "mechanical connection"],
+      "failure_modes": ["impossible reflection", "floating object", "wrong shadow", "broken material continuity"]
+    },
+    "visual_density": {
+      "weight": 2,
+      "signals": ["crowd", "shelf of products", "dense city", "many small objects", "wide scene with many readable details"],
+      "failure_modes": ["detail collapse", "object fusion", "inconsistent repetition", "attention diluted from hero subject"]
+    },
+    "identity_consistency": {
+      "weight": 4,
+      "signals": ["same person, character, product, or style across multiple images or views"],
+      "failure_modes": ["identity drift", "wardrobe drift", "shape drift", "style drift"]
+    },
+    "edit_preservation": {
+      "weight": 3,
+      "signals": ["change only one element", "preserve composition", "keep face or product unchanged", "extend an existing image"],
+      "failure_modes": ["unrequested global changes", "identity drift", "background reconstruction mismatch"]
+    },
+    "technical_or_scientific_structure": {
+      "weight": 4,
+      "signals": ["medical", "engineering", "architectural plan", "map", "scientific diagram", "safety-critical visual"],
+      "failure_modes": ["structurally plausible but false content", "missing component", "unsafe or misleading diagram"]
+    }
+  },
+  "scoring": {
+    "severity_scale": {
+      "0": "not present",
+      "1": "present but forgiving or background-level",
+      "2": "important and independently verifiable",
+      "3": "critical, repeated, tightly constrained, or close-up"
+    },
+    "formula": "risk_score = sum(dimension.weight * dimension.severity)",
+    "routes": [
+      {
+        "id": "direct_generation",
+        "score_min": 0,
+        "score_max": 7,
+        "workflow": ["generate 2-4 candidates", "select by commitments", "perform one review pass"]
+      },
+      {
+        "id": "candidate_and_repair",
+        "score_min": 8,
+        "score_max": 15,
+        "workflow": ["generate 4-8 candidates", "select the strongest global composition", "mask and repair local failures", "re-review repaired regions"]
+      },
+      {
+        "id": "structure_guided_generation",
+        "score_min": 16,
+        "score_max": 25,
+        "workflow": ["create a scene graph and rough layout", "use pose, depth, segmentation, sketch, or regional controls when available", "generate a coherent base", "repair failed regions", "run semantic and structural QA"]
+      },
+      {
+        "id": "layered_semantic_composite",
+        "score_min": 26,
+        "score_max": 38,
+        "workflow": ["create background plate", "generate hero subjects or small interacting groups", "generate supporting groups by depth layer", "composite with masks", "unify perspective, light, contact shadows, color, grain, and depth of field", "run integration QA"]
+      },
+      {
+        "id": "hybrid_asset_pipeline",
+        "score_min": 39,
+        "score_max": 999,
+        "workflow": ["use AIGC for flexible visual material", "use deterministic tools for exact text, logos, data, geometry, UI, or technical structure", "assemble through layout, vector, 3D, or compositing tools", "verify every exact requirement independently"]
+      }
+    ]
+  },
+  "hard_overrides": [
+    {"id": "exact_deterministic_content", "condition": "exact logo, packaging geometry, long text, table, formula, code, or authoritative data must be correct", "minimum_route": "hybrid_asset_pipeline"},
+    {"id": "technical_authority", "condition": "medical, engineering, map, architectural plan, or safety-critical structure must be factually correct", "minimum_route": "hybrid_asset_pipeline", "extra_rule": "Use verified source material; never treat generated pixels as the authority."},
+    {"id": "dense_human_interaction", "condition": "eight or more individually readable full-body people, or four or more people in close physical interaction", "minimum_route": "layered_semantic_composite"},
+    {"id": "continuity_series", "condition": "the same identity or product must remain consistent across three or more outputs", "minimum_route": "structure_guided_generation", "extra_rule": "Use approved references or a reusable asset set."},
+    {"id": "localized_edit", "condition": "the user requests changing only one region of an existing image", "minimum_route": "candidate_and_repair", "extra_rule": "Use a tight mask and define protected regions."}
+  ],
+  "semantic_fragmentation": {
+    "principle": "Split by coherent visual responsibility, not by every individual object.",
+    "preferred_chunks": ["background plate", "hero subjects", "small interacting groups", "supporting depth layers", "deterministic text and brand assets", "effects and foreground overlays"],
+    "group_size_guidance": "Keep hero groups to 1-3 detailed subjects and supporting groups to 2-4 related subjects when anatomy or interaction matters.",
+    "avoid": ["generating every leaf, blade of grass, or distant person separately", "combining subjects with incompatible camera angles", "isolated cutouts without contact shadows", "regenerating a successful whole image for one local defect"]
+  },
+  "quality_gates": {
+    "semantic": ["correct entities", "correct count", "correct attributes", "correct spatial and action relationships"],
+    "structural": ["anatomy", "object continuity", "perspective", "occlusion order"],
+    "physical": ["contact", "weight", "reflection", "shadow", "material behavior"],
+    "symbolic": ["exact text", "logo geometry", "data", "diagram labels"],
+    "integration": ["scale consistency", "lighting direction", "color grade", "edge treatment", "grain", "depth of field", "contact shadows"],
+    "continuity": ["identity", "wardrobe", "product shape", "style", "protected regions"]
+  }
+}

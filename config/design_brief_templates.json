@@ -106,21 +106,42 @@
       },
 
       {
+        "id": "complexity_and_production_route",
+        "label": "Complexity & Production Route",
+        "priority": "required",
+        "description": "The weighted compositional risk profile, triggered hard overrides, likely failure modes, and selected production route from complex_scene_strategy.json.",
+        "source_data": ["complex_scene_assessment", "required_elements", "output_specifications"],
+        "template": "Risk score: {{risk_score}}. Key dimensions: {{risk_dimensions}}. Hard overrides: {{hard_overrides}}. Selected route: {{production_route}}. Main failure risks: {{failure_modes}}."
+      },
+
+      {
+        "id": "scene_graph",
+        "label": "Scene Graph",
+        "priority": "conditional",
+        "condition": "required when the selected route is structure_guided_generation, layered_semantic_composite, or hybrid_asset_pipeline",
+        "description": "Entities, counts, visibility tiers, relations, depth layers, generation modes, deterministic assets, protected regions, and QA questions defined by scene_graph_schema.json.",
+        "source_data": ["scene_graph", "required_elements", "complexity_and_production_route"],
+        "template": "Attach or summarize scene-graph.json. Every critical relation and deterministic asset must map to a commitment ID and a QA question."
+      },
+
+      {
         "id": "creative_lens",
         "label": "Creative Lens Selection",
-        "priority": "recommended",
-        "description": "Which creative lenses (from creative_lenses.json) are recommended for prompt generation. When generating multiple prompt variants, rotate through lenses rather than swapping adjectives. Each lens produces structurally different prompts.",
+        "priority": "conditional",
+        "condition": "added during Stage 4 after the target model is selected",
+        "description": "The creative lens selected after model recommendation. Multiple prompt variants should rotate through structurally different lenses rather than swapping adjectives.",
         "source_data": ["style_direction.art_style", "recommended_model", "ai_constraints.model_preference"],
-        "template": "Primary lens: {{best_matching_lens}}. Alternative lenses: {{up to 2 alternatives that contrast structurally}}. Justification: why these lenses suit the visual direction."
+        "template": "Do not populate during Stage 2. During Stage 4, add the primary lens and up to two structurally distinct alternatives when variants are requested."
       },
 
       {
         "id": "recommended_model",
         "label": "Recommended Image Model",
-        "priority": "required",
+        "priority": "conditional",
+        "condition": "added during Stage 3 after the pre-model brief passes validation",
         "description": "The recommended image generation model(s) with reasoning. Include a primary recommendation and up to two alternatives ranked by suitability.",
         "source_data": ["model_recommendation_engine"],
-        "template": "Populated by the Model Recommendation stage after scoring all models against this brief."
+        "template": "Do not populate during Stage 2. During Stage 3, add the selected model, normalized score when calculated, access route, snapshot status, relevant strength, limitation, and reason."
       },
 
       {
@@ -150,10 +171,12 @@
         "No contradictory instructions exist between sections",
         "Forbidden elements do not appear in any commitment",
         "Output specifications are consistent with delivery platform",
-        "Model recommendation aligns with project priorities (to be verified after Stage 3)",
+        "A production route is recorded and is no less controlled than any applicable hard override",
+        "A scene graph exists when the route is structure-guided, layered, or hybrid",
+        "Exact text, logos, data, UI, and technical geometry are marked as deterministic assets when generative rendering is not reliable enough",
         "Color direction is concrete enough to act on (not just 'nice colors')",
         "The brief is self-contained — a new designer could execute from it alone",
-        "Every commitment ID (C1...CN) is referenced in at least one quality review criterion"
+        "Every commitment ID (C1...CN) can be checked independently during visual review"
       ]
     }
   }

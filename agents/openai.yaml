@@ -1,0 +1,7 @@
+interface:
+  display_name: "AI Design Director"
+  short_description: "Plan, generate, and repair simple or complex AI imagery"
+  default_prompt: "Use $ai-design-director to assess my scene, choose a reliable production route, and deliver a production-ready image workflow."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,89 +1,54 @@
 # AI Design Director
 
-> An AI-powered design director for orchestrating complete image generation workflows — from creative discovery through prompt engineering, model recommendation, quality review, post-processing, and final export.
+AI Design Director is a portable agent skill for directing image work from initial intent through complexity assessment, scene planning, generation or compositing, visual review, repair, post-processing, and export.
 
-Built as a skill for Claude desktop app. Works with ChatGPT Images, Ideogram, Recraft, Midjourney, FLUX, and Imagen.
+It supports two workflow depths:
 
-## Quick Start
+- **Quick mode** for a single image, prompt rewrite, or fast model suggestion. It infers defaults, asks at most one blocking question, and generates immediately when a compatible image tool is available.
+- **Director mode** for logos, campaigns, brand systems, multi-asset sets, print work, and exact layout or text requirements. It uses a pre-model Design Brief, traceable commitment IDs, model scoring, prompt validation, two-pass review, and delivery checkpoints.
 
-1. Install the skill in Claude desktop app
-2. Start a conversation and say something like: "Help me design a poster for our company's new product launch"
-3. The skill will guide you through requirements discovery, recommend the best model, generate optimized prompts, review the output, and prepare final exports
+Every generation request receives a compositional risk assessment. Simple scenes remain fast. Complex scenes are routed to candidate-and-repair, structure-guided generation, layered semantic compositing, or a hybrid pipeline that keeps exact text, logos, data, UI, and technical geometry in deterministic tools.
 
-## Architecture
+## Structure
 
-This skill follows a **7-stage Router → Worker → Validator** pipeline:
-
-```
-Stage 0: Context Loading        → Load configs, detect available models
-Stage 1: Requirement Discovery  → Adaptive interview, max 3 questions per round
-Stage 2: Design Brief           → Central artifact with traceable commitments
-Stage 3: Model Recommendation   → Weighted scoring across 15 capabilities
-Stage 4: Prompt Generation      → Model-specific templates + creative lenses
-Stage 5: Quality Review         → Component-level + holistic evaluation
-Stage 6: Post-Processing        → Operation sequencing + tool recommendations
-Stage 7: Final Export           → Platform-aware format mapping
-```
-
-## Key Design Principles
-
-- **Configuration-driven**: adding a new model requires only config file changes — no orchestration logic edits
-- **Commitment tracking**: every required element gets a unique ID (C1, C2...) traceable through the entire pipeline
-- **Validation gates**: explicit quality checks at every stage boundary prevent flawed artifacts from propagating
-- **Model agnostic**: no model-specific logic is hardcoded; all model knowledge lives in configuration files
-
-## Directory Structure
-
-```
+```text
 ai-design-director/
-├── SKILL.md                          # Main skill instructions
-├── README.md                         # This file
-├── config/                           # Configuration files (10 files)
-│   ├── models.json                   # Model registry (7 models)
-│   ├── model_capabilities.json       # 15-capability rating matrix (0-10)
-│   ├── project_type_weights.json     # Weight multipliers per project goal
-│   ├── prompt_templates.json         # Model-specific prompt templates
-│   ├── ban_registry.json             # Banned words, clichés, weak patterns
-│   ├── creative_lenses.json          # 6 structural approaches for diversity
-│   ├── interview_modules.json        # Discovery modules with triggers
-│   ├── design_brief_templates.json   # Brief structure with commitment schema
-│   ├── export_mappings.json          # Platform → format/DPI mappings
-│   └── post_processing_mappings.json # Operations + tool recommendations
-├── references/                       # Architecture & research docs
-│   ├── ARCHITECTURE.md               # Extension guide
-│   ├── RESEARCH_SUMMARY.md           # Design rationale from 15+ projects
-│   └── workflow-diagram.md           # Mermaid diagram
-├── scripts/                          # Executable helpers (future)
-└── assets/                           # Static assets (future)
+  SKILL.md
+  agents/openai.yaml
+  config/
+    models.json
+    model_capabilities.json
+    project_type_weights.json
+    complex_scene_strategy.json
+    scene_graph_schema.json
+    prompt_templates.json
+    prompt_variable_schema.json
+    interview_modules.json
+    design_brief_templates.json
+    ban_registry.json
+    creative_lenses.json
+    export_mappings.json
+    post_processing_mappings.json
+  references/
+  scripts/
+    score_complex_scene.py
+    test_complex_scene_routing.py
+    validate_skill.py
 ```
 
-## Supported Models
+## Validation
 
-| Model | Text Rendering | Photo-Realism | Design/Layout | Vector |
-|-------|---------------|---------------|---------------|--------|
-| ChatGPT Images (GPT-4o) | ★★★★★ | ★★★★ | ★★★ | — |
-| Ideogram | ★★★★ | ★★★★ | ★★★★ | — |
-| Recraft | ★★★ | ★★ | ★★★★★ | ★★★★★ |
-| FLUX | ★★ | ★★★★★ | ★★★ | — |
-| Midjourney | ★ | ★★★★★ | ★★★ | — |
-| Google Imagen | ★★★★ | ★★★★★ | ★★★ | — |
+After changing a configuration file, run:
 
-## Extension Guide
+```text
+python scripts/validate_skill.py
+python scripts/test_complex_scene_routing.py
+```
 
-Adding a new model requires editing only 3 config files: `models.json`, `model_capabilities.json`, and `prompt_templates.json`. No skill logic changes needed. See [ARCHITECTURE.md](references/ARCHITECTURE.md) for the full extension guide.
+The validators check JSON parsing, active-model cross-references, prompt-variable coverage, ban-registry conflicts, model freshness metadata, route ranges and overrides, scene-graph structure, the Stage 2/Stage 3 dependency boundary, and representative complex-scene routing decisions.
 
-## Research Foundation
+## Extension
 
-This skill's architecture draws on proven patterns from 15+ open-source projects, academic papers, and production systems. Key influences:
+When adding a model, update `models.json`, `model_capabilities.json`, and `prompt_templates.json`. Add any new prompt variables to `prompt_variable_schema.json`. Update `export_mappings.json` only when delivery-platform behavior changes.
 
-- **SCOPE** — semantic commitment tracking with unique IDs
-- **UPG** — validation gates and creative lenses
-- **Volkswagen/AWS** — two-pass split quality review
-- **img-gen-mcp** — workflow persistence and step lifecycle
-- **BananaHub Skill** — runtime mode detection (API vs. manual)
-
-See [RESEARCH_SUMMARY.md](references/RESEARCH_SUMMARY.md) for the full research methodology and design rationale.
-
-## License
-
-MIT
+Model entries are snapshots, not live capability guarantees. Keep `last_verified`, `verification_status`, access requirements, and official source URLs current when model facts are refreshed.

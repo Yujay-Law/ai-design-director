@@ -72,20 +72,20 @@
     "default_style": "evocative-keyword",
     "categories": {
       "photorealistic": {
-        "template": "{{subject}}, {{scene_description}}, {{lighting}} lighting, {{camera_specs}}, {{mood}} atmosphere, photorealistic, hyperdetailed, 8K, --ar {{aspect_ratio}} --style raw --v 6.1",
-        "notes": "Use --style raw for photorealistic results. --ar for aspect ratio. Add --s for stylization level."
+        "template": "{{subject}}, {{scene_description}}, {{lighting}} lighting, {{camera_specs}}, {{mood}} atmosphere, photorealistic materials, physically plausible shadows, visible surface texture --ar {{aspect_ratio}} {{model_parameters}}",
+        "notes": "Verify current Midjourney parameters before use. Omit any version or style parameter that cannot be confirmed for the user's interface."
       },
       "artistic": {
-        "template": "{{subject}}, {{scene_description}}, in the style of {{art_reference}}, {{medium}}, {{color_palette}} tones, {{mood}}, {{lighting}}, artistic, highly detailed --ar {{aspect_ratio}} --s {{stylization}} --v 6.1",
-        "notes": "--s (stylization) ranges 0-1000. Higher = more artistic interpretation. Reference artists or movements for style direction."
+        "template": "{{subject}}, {{scene_description}}, visual references: {{art_reference}}, {{medium}}, {{color_palette}} tones, {{mood}}, {{lighting}}, visible material and edge detail --ar {{aspect_ratio}} {{model_parameters}}",
+        "notes": "Verify the current stylization and version parameters before use. Prefer movements, media, and observable traits over living-artist imitation."
       },
       "concept_art": {
-        "template": "{{subject}}, concept art, {{genre}}, {{setting}}, {{mood}}, {{color_palette}} palette, {{lighting}}, detailed environment, cinematic composition, --ar {{aspect_ratio}} --v 6.1",
-        "notes": "Use 'concept art' and genre keywords for production-oriented concept pieces."
+        "template": "{{subject}}, concept art, {{genre}}, {{setting}}, {{mood}}, {{color_palette}} palette, {{lighting}}, layered environment, clear focal hierarchy --ar {{aspect_ratio}} {{model_parameters}}",
+        "notes": "Use concrete production-design details and verify current model parameters before use."
       },
       "character_design": {
-        "template": "{{character_description}}, character design sheet, {{art_style}}, {{expression}} expression, {{pose}}, {{outfit_details}}, {{color_palette}} colors, full body, turnaround reference, --ar {{aspect_ratio}} --v 6.1",
-        "notes": "Use 'character design sheet' and 'turnaround reference' for multi-view outputs."
+        "template": "{{character_description}}, character design sheet, {{art_style}}, {{expression}} expression, {{pose}}, {{outfit_details}}, {{color_palette}} colors, full body, turnaround reference --ar {{aspect_ratio}} {{model_parameters}}",
+        "notes": "Use 'character design sheet' and 'turnaround reference' for multi-view outputs. Verify current model parameters before use."
       }
     }
   },
@@ -118,7 +118,7 @@
         "notes": "Imagen has state-of-the-art photorealism. Specify camera and lighting for best results."
       },
       "product_photography": {
-        "template": "A professional product photograph of {{product}} on a {{background}} background. Studio lighting from {{lighting_direction}}. The product's {{key_features}} should be clearly visible. Color accurate rendering: {{color_palette}}. Camera: {{camera_specs}}. Commercial photography style.",
+        "template": "A commercial product photograph of {{product}} on a {{background}} background. Studio lighting from {{lighting_direction}}. The product's {{key_features}} should be clearly visible. Color accurate rendering: {{color_palette}}. Camera: {{camera_specs}}. Retail campaign photography.",
         "notes": "Excellent for product photography with accurate detail and lighting."
       }
     }
